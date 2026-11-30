@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — EDITORIAL STATIONERY & LETTERPRESS PALETTE
+       ========================================================================== */
+    :root {
+      --paper: #F6F2E9;
+      --paper-subtle: #EFEAE0;
+      --ink: #1A241E;
+      --ink-muted: #5A635C;
+      --accent: #9B2926;
+      --accent-hover: #7D1F1C;
+      --gold-fleck: #B8934A;
+      --rule: #D8D0C0;
+      --rule-strong: #B8AE9A;
+      --error-ink: #8C1D1A;
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* ==========================================================================
+       BASE RESET & PAPER CANVAS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* ==========================================================================
+       PAGE SHELL & TOP BAR
+       ========================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 36px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 20px;
+    }
+
+    /* ==========================================================================
+       ASYMMETRIC EDITORIAL TWO-COLUMN GRID
+       ========================================================================== */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    @media (min-width: 860px) {
+      .editorial-grid {
+        grid-template-columns: 336px 1fr;
+        gap: 0;
+        align-items: start;
+      }
+
+      .col-left {
+        padding-right: 40px;
+        border-right: 1px solid var(--rule);
+      }
+
+      .col-right {
+        padding-left: 44px;
+      }
+    }
+
+    /* ==========================================================================
+       SECTIONS & EDITORIAL TYPOGRAPHY (NO CARDS, NO EYEBROWS, NO NUMBERS)
+       ========================================================================== */
+    .editorial-section {
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .editorial-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .section-lead {
+      margin: -10px 0 20px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* ==========================================================================
+       FORM INPUTS — CLEAN HAIRLINE EDITORIAL STYLE
+       ========================================================================== */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .field-note {
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 2px;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8C928B;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+      line-height: 1.5;
+    }
+
+    select {
+      cursor: pointer;
+      padding-right: 18px;
+    }
+
+    input:disabled,
+    textarea:disabled,
+    select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .mono-input {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       BUTTONS — RESTRAINED LETTERPRESS & TEXT ACTIONS (NO ARROWS, NO PILLS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      min-height: 40px;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--paper-subtle);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FAF8F4;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FAF8F4;
+    }
+
+    .btn-ink {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-ink:hover:not(:disabled) {
+      background-color: #2B3A31;
+      border-color: #2B3A31;
+      color: var(--paper);
+    }
+
+    .btn-subtle {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 0.85rem;
+    }
+
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      min-height: 36px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 4px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .btn-text:hover:not(:disabled) {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .btn-text-muted {
+      color: var(--ink-muted);
+    }
+
+    .btn-text-danger:hover:not(:disabled) {
+      color: var(--error-ink);
+      text-decoration-color: var(--error-ink);
+    }
+
+    .btn-text:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       PARTICIPANT ENTRY & TABULAR HAIRLINE LIST
+       ========================================================================== */
+    .add-participant-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 580px) {
+      .add-participant-grid {
+        grid-template-columns: 1fr 1.45fr auto;
+        align-items: end;
+      }
+    }
+
+    .hairline-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .participant-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .participant-main {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .participant-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .participant-wishlist {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .inline-edit-form {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    @media (min-width: 580px) {
+      .inline-edit-form {
+        grid-template-columns: 1fr 1.4fr auto;
+        align-items: end;
+      }
+    }
+
+    .empty-note {
+      padding: 18px 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ==========================================================================
+       EXCLUSION RULES
+       ========================================================================== */
+    .exclusion-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .exclusion-grid {
+        grid-template-columns: 1fr 1.1fr 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .exclusion-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.93rem;
+    }
+
+    .exclusion-relation {
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       DRAW CONTROLS & MESSAGES
+       ========================================================================== */
+    .notice-inline {
+      padding: 12px 0 12px 14px;
+      border-left: 2px solid var(--error-ink);
+      color: var(--error-ink);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .notice-info {
+      border-left-color: var(--ink);
+      color: var(--ink-muted);
+    }
+
+    .draw-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .lock-note {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       BLIND LINK DISTRIBUTION
+       ========================================================================== */
+    .base-url-block {
+      margin-bottom: 24px;
+    }
+
+    .base-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px 14px;
+    }
+
+    .base-url-row .field {
+      flex: 1 1 260px;
+    }
+
+    .file-protocol-note {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .share-person {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 140px;
+    }
+
+    .copied-mark {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .organizer-peek-block {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .peek-table {
+      margin-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .peek-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+    }
+
+    .peek-giver {
+      font-family: var(--font-serif);
+    }
+
+    .peek-recipient {
+      color: var(--ink-muted);
+    }
+
+    /* Left column roster management block */
+    .roster-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .roster-summary {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    /* ==========================================================================
+       MODE 2: PARTICIPANT REVEAL VIEW (EDITORIAL LETTERPRESS STATIONERY)
+       ========================================================================== */
+    .reveal-shell {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--accent);
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    /* Subtle double-line letterpress frame directly on the warm paper canvas */
+    .stationery-frame {
+      border: 1px solid var(--rule-strong);
+      padding: 6px;
+      background: transparent;
+    }
+
+    .stationery-inner {
+      border: 1px solid var(--rule);
+      padding: clamp(32px, 6vw, 56px) clamp(22px, 5vw, 48px);
+      text-align: center;
+    }
+
+    .stationery-ornament {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+
+    .reveal-event-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .reveal-details-line {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+    }
+
+    .reveal-rule {
+      width: 64px;
+      height: 1px;
+      background-color: var(--rule-strong);
+      border: none;
+      margin: 0 auto 28px;
+    }
+
+    .reveal-for-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3.8vw, 1.5rem);
+      font-weight: 400;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .reveal-privacy-note {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 38ch;
+      margin: 0 auto 32px;
+    }
+
+    /* Minimalist tactile wax-seal style reveal button */
+    .wax-seal-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .wax-seal-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FAF8F4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--accent-hover);
+      box-shadow: inset 0 0 0 5px rgba(246, 242, 233, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wax-seal-btn:hover .wax-seal-circle {
+      background-color: var(--accent-hover);
+      transform: scale(1.04);
+    }
+
+    .wax-seal-btn:active .wax-seal-circle {
+      transform: scale(0.98);
+    }
+
+    .wax-seal-label {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    /* Unsealed Assignment Display */
+    .unsealed-panel {
+      animation: fadeReveal 0.42s ease-out forwards;
+    }
+
+    @keyframes fadeReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .assignment-intro {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .assignment-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 7vw, 3.1rem);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.12;
+      color: var(--accent);
+      margin: 0 0 28px;
+      word-break: break-word;
+    }
+
+    .stationery-notes-group {
+      text-align: left;
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stationery-note-heading {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .stationery-note-body {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      white-space: pre-wrap;
+    }
+
+    .reveal-footer {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG, TOAST & DRIFTING PAPER FLECKS CANVAS
+       ========================================================================== */
+    #flecks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 36, 30, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 28px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      margin: 0 0 24px;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toast-region {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 400px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      text-align: center;
+      border-radius: 2px;
+      animation: fadeReveal 0.2s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .unsealed-panel,
+      .toast-item {
+        animation: none !important;
+      }
+      .wax-seal-circle {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tasteful drifting gold & crimson paper flecks canvas -->
+  <canvas id="flecks-canvas" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       MODE 1: ORGANIZER SETUP VIEW
+       ======================================================================== -->
+  <div id="organizer-view" class="page-shell">
+    <header class="masthead">
+      <h1 class="masthead-title">Secret Santa</h1>
+      <nav class="masthead-actions" aria-label="Roster actions">
+        <button type="button" class="btn-text" id="btn-load-sample">Load sample family</button>
+        <button type="button" class="btn-text" id="btn-import-json">Import JSON</button>
+        <button type="button" class="btn-text" id="btn-export-json">Export JSON</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+      </nav>
+    </header>
+
+    <main class="editorial-grid">
+      <!-- LEFT COLUMN (~340px): Event Details & Roster Management -->
+      <div class="col-left">
+        <section class="editorial-section" aria-labelledby="heading-event">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-event">Event details</h2>
+          </div>
+
+          <div class="field-stack">
+            <div class="field">
+              <label for="event-title">Event name</label>
+              <input type="text" id="event-title" value="Family Secret Santa" placeholder="Family Secret Santa" maxlength="80" />
+            </div>
+
+            <div class="field">
+              <label for="event-budget">Gift budget <span class="field-note">(optional)</span></label>
+              <input type="text" id="event-budget" value="$50" placeholder="$50" maxlength="40" />
+            </div>
+
+            <div class="field">
+              <label for="event-date">Exchange date <span class="field-note">(optional)</span></label>
+              <input type="text" id="event-date" value="December 25" placeholder="December 25 at Grandma's" maxlength="80" />
+            </div>
+
+            <div class="field">
+              <label for="event-notes">Host notes <span class="field-note">(optional)</span></label>
+              <textarea id="event-notes" placeholder="Wrapping notes, handmade gift ideas, or timing details." maxlength="280"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="editorial-section" aria-labelledby="heading-roster">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-roster">Roster &amp; privacy</h2>
+          </div>
+          <p class="roster-summary" id="roster-summary">
+            Every secret link stores its own encrypted assignment in the page address. Nothing is sent to a server or stored online.
+          </p>
+          <div class="roster-tools">
+            <button type="button" class="btn-text" id="btn-export-json-side">Save roster as JSON</button>
+            <button type="button" class="btn-text" id="btn-import-json-side">Restore roster from JSON</button>
+            <button type="button" class="btn-text btn-text-muted btn-text-danger" id="btn-clear-all">Clear everything</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (Fluid): Participants, Exclusions, Draw & Blind Links -->
+      <div class="col-right">
+        <!-- PARTICIPANTS -->
+        <section class="editorial-section" aria-labelledby="heading-participants">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-participants">Participants</h2>
+            <span class="section-meta" id="participant-count">0 people</span>
+          </div>
+
+          <form id="add-participant-form" class="add-participant-grid" autocomplete="off">
+            <div class="field">
+              <label for="new-person-name">Name</label>
+              <input type="text" id="new-person-name" placeholder="Clara" maxlength="50" required />
+            </div>
+            <div class="field">
+              <label for="new-person-wishlist">Wishlist or notes <span class="field-note">(optional)</span></label>
+              <input type="text" id="new-person-wishlist" placeholder="Loose-leaf tea, linen apron, mysteries" maxlength="180" />
+            </div>
+            <button type="submit" class="btn btn-ink" id="btn-add-participant">Add</button>
+          </form>
+
+          <div id="participant-list" class="hairline-list"></div>
+        </section>
+
+        <!-- EXCLUSIONS -->
+        <section class="editorial-section" aria-labelledby="heading-exclusions">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-exclusions">Exclusions</h2>
+            <span class="section-meta" id="exclusion-count">0 rules</span>
+          </div>
+          <p class="section-lead">
+            Prevent spouses, partners, or last year's pairings from drawing each other.
+          </p>
+
+          <div class="exclusion-grid">
+            <div class="field">
+              <label for="excl-person-a">First person</label>
+              <select id="excl-person-a"></select>
+            </div>
+            <div class="field">
+              <label for="excl-type">Rule</label>
+              <select id="excl-type">
+                <option value="mutual">cannot draw each other</option>
+                <option value="oneway">cannot draw</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="excl-person-b">Second person</label>
+              <select id="excl-person-b"></select>
+            </div>
+            <button type="button" class="btn btn-subtle" id="btn-add-exclusion">Add rule</button>
+          </div>
+
+          <div id="exclusion-list" class="hairline-list"></div>
+        </section>
+
+        <!-- DRAW & LOCK CONTROLS -->
+        <section class="editorial-section" aria-labelledby="heading-draw">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-draw">Draw names</h2>
+          </div>
+
+          <div id="draw-error-box" class="notice-inline hidden" role="alert"></div>
+
+          <div class="draw-controls">
+            <button type="button" class="btn btn-primary" id="btn-draw-names">Draw names</button>
+            <button type="button" class="btn btn-subtle hidden" id="btn-toggle-lock">Lock draw</button>
+          </div>
+
+          <p class="lock-note" id="draw-status-note">
+            Pairings stay hidden so you can take part in the exchange too.
+          </p>
+        </section>
+
+        <!-- BLIND LINK DISTRIBUTION -->
+        <section class="editorial-section hidden" id="distribution-panel" aria-labelledby="heading-links">
+          <div class="section-header">
+            <h2 class="section-heading" id="heading-links">Secret links</h2>
+            <span class="section-meta" id="sent-progress-meta">0 of 0 copied</span>
+          </div>
+
+          <p class="section-lead">
+            Send each person their private link or ready-to-text message below. No assignments are shown here.
+          </p>
+
+          <div class="base-url-block">
+            <div class="base-url-row">
+              <div class="field">
+                <label for="base-url-input">Base URL</label>
+                <input type="url" id="base-url-input" class="mono-input" placeholder="https://example.com/secret-santa.html" />
+              </div>
+              <button type="button" class="btn-text btn-text-muted" id="btn-reset-base-url">Reset to current address</button>
+            </div>
+            <div id="file-protocol-warning" class="file-protocol-note hidden">
+              This page is opened from your local computer (<code>file://</code>). Before copying links for family, host this file online (for example on GitHub Pages or Netlify) and paste that web address into Base URL above.
+            </div>
+          </div>
+
+          <div id="share-list" class="hairline-list"></div>
+
+          <!-- UNOBTRUSIVE EMERGENCY ORGANIZER PEEK -->
+          <div class="organizer-peek-block">
+            <button type="button" class="btn-text btn-text-muted" id="btn-organizer-peek">Organizer peek</button>
+            <div id="peek-container" class="hidden">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:12px;">
+                <span style="font-size:0.86rem; color:var(--error-ink);">Master pairings</span>
+                <button type="button" class="btn-text btn-text-muted" id="btn-hide-peek">Hide pairings</button>
+              </div>
+              <div id="peek-table" class="peek-table"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODE 2: PARTICIPANT REVEAL VIEW (EDITORIAL LETTERPRESS STATIONERY)
+       ======================================================================== -->
+  <div id="reveal-view" class="reveal-shell hidden">
+    <!-- Only visible when host clicks "Preview" from Organizer view -->
+    <div id="preview-strip" class="preview-strip hidden">
+      <span id="preview-strip-text">Previewing secret link</span>
+      <button type="button" class="btn-text" id="btn-exit-preview">Back to organizer</button>
+    </div>
+
+    <article class="stationery-frame" id="reveal-card-valid">
+      <div class="stationery-inner">
+        <!-- Minimal crisp 1px SVG winter star ornament -->
+        <div class="stationery-ornament" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" />
+            <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" />
+          </svg>
+        </div>
+
+        <h1 class="reveal-event-title" id="rev-event-title">Family Secret Santa</h1>
+        <p class="reveal-details-line hidden" id="rev-details-line"></p>
+        <hr class="reveal-rule" />
+
+        <!-- SEALED STATE -->
+        <div id="reveal-sealed-state">
+          <h2 class="reveal-for-line" id="rev-for-line">For Friend</h2>
+          <p class="reveal-privacy-note">
+            Make sure no one is looking at your screen before opening your assignment.
+          </p>
+
+          <button type="button" class="wax-seal-btn" id="btn-open-assignment">
+            <span class="wax-seal-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="3" y="8" width="18" height="12" />
+                <line x1="12" y1="8" x2="12" y2="20" />
+                <path d="M12 8C12 5.5 10 4 8.2 4C6.8 4 6 5 6 6.2C6 7.4 7.2 8 9 8H12Z" />
+                <path d="M12 8C12 5.5 14 4 15.8 4C17.2 4 18 5 18 6.2C18 7.4 16.8 8 15 8H12Z" />
+              </svg>
+            </span>
+            <span class="wax-seal-label">Open your assignment</span>
+          </button>
+        </div>
+
+        <!-- UNSEALED STATE -->
+        <div id="reveal-open-state" class="unsealed-panel hidden">
+          <p class="assignment-intro">You are giving a gift to</p>
+          <div class="assignment-name" id="rev-recipient-name">Recipient</div>
+
+          <div class="stationery-notes-group">
+            <div>
+              <h3 class="stationery-note-heading">Wishlist &amp; gift notes</h3>
+              <p class="stationery-note-body" id="rev-wishlist-text"></p>
+            </div>
+            <div id="rev-host-notes-wrap" class="hidden">
+              <h3 class="stationery-note-heading">Event notes</h3>
+              <p class="stationery-note-body" id="rev-host-notes-text"></p>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-subtle" id="btn-hide-assignment">Hide assignment</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- BROKEN LINK FALLBACK -->
+    <article class="stationery-frame hidden" id="reveal-card-error">
+      <div class="stationery-inner">
+        <h1 class="reveal-event-title">This link could not be opened</h1>
+        <p class="reveal-privacy-note">
+          The secret code in this web address appears incomplete or damaged. Ask your organizer to send your full link again.
+        </p>
+        <button type="button" class="btn btn-ink" id="btn-error-go-setup">Open organizer setup</button>
+      </div>
+    </article>
+
+    <footer class="reveal-footer" id="reveal-footer">
+      <button type="button" class="btn-text btn-text-muted" id="btn-create-own">Create your own exchange</button>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CONFIRMATION MODAL (No native alert() or confirm())
+       ======================================================================== -->
+  <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="modal-title">Confirm</h3>
+      <p class="modal-body" id="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-subtle" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Toast Notifications -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Secret Santa — Editorial Self-Contained Application
+     * Zero external dependencies, zero backend state.
+     *  - Salted UTF-8 XOR + Base64URL encoding for `#s=...` participant links.
+     *  - Randomized Minimum Remaining Values (MRV) backtracking solver for derangements.
+     */
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CRYPTOGRAPHIC OBFUSCATION (UTF-8 Safe Salted XOR + Base64URL)
+         ====================================================================== */
+      const SECRET_PEPPER = 'SS2026-Editorial-Paper-Ink-Oxblood!';
+      const textEncoder = new TextEncoder();
+      const textDecoder = new TextDecoder();
+
+      function bytesToBase64Url(bytes) {
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary)
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+      }
+
+      function base64UrlToBytes(str) {
+        let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4 !== 0) {
+          base64 += '=';
+        }
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      /**
+       * Encodes a payload object into a non-human-readable `#s=` token with a 3-byte random salt.
+       */
+      function encodePayload(obj) {
+        const jsonBytes = textEncoder.encode(JSON.stringify(obj));
+        const keyBytes = textEncoder.encode(SECRET_PEPPER);
+        const salt = new Uint8Array(3);
+
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(salt);
+        } else {
+          for (let i = 0; i < 3; i++) salt[i] = Math.floor(Math.random() * 256);
+        }
+
+        const out = new Uint8Array(3 + jsonBytes.length);
+        out.set(salt, 0);
+
+        for (let i = 0; i < jsonBytes.length; i++) {
+          const mask = (keyBytes[i % keyBytes.length] ^ salt[i % 3] ^ ((i * 31) & 0xFF)) & 0xFF;
+          out[3 + i] = jsonBytes[i] ^ mask;
+        }
+        return bytesToBase64Url(out);
+      }
+
+      /**
+       * Decodes a `#s=` token back into the assignment payload object.
+       */
+      function decodePayload(token) {
+        const bytes = base64UrlToBytes(token.trim());
+        if (bytes.length < 5) throw new Error('Token too short');
+
+        const salt = bytes.slice(0, 3);
+        const keyBytes = textEncoder.encode(SECRET_PEPPER);
+        const plain = new Uint8Array(bytes.length - 3);
+
+        for (let i = 0; i < plain.length; i++) {
+          const mask = (keyBytes[i % keyBytes.length] ^ salt[i % 3] ^ ((i * 31) & 0xFF)) & 0xFF;
+          plain[i] = bytes[3 + i] ^ mask;
+        }
+
+        const parsed = JSON.parse(textDecoder.decode(plain));
+        if (!parsed || typeof parsed.g !== 'string' || typeof parsed.r !== 'string') {
+          throw new Error('Invalid payload');
+        }
+        return parsed;
+      }
+
+      /* ======================================================================
+         2. APPLICATION STATE
+         ====================================================================== */
+      const state = {
+        participants: [],       // [{ id, name, wishlist }]
+        exclusions: [],         // [{ id, fromId, toId, mutual }]
+        editingId: null,        // participant.id currently being edited inline
+        assignments: null,      // [{ giverId, recipientId, token, copied }]
+        isLocked: false,        // Prevents accidental edits/redraws after links are distributed
+        isPreviewMode: false
+      };
+
+      function createId(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+      }
+
+      function getParticipant(id) {
+        return state.participants.find((p) => p.id === id);
+      }
+
+      /* ======================================================================
+         3. DOM REFERENCES
+         ====================================================================== */
+      const els = {
+        organizerView: document.getElementById('organizer-view'),
+        revealView: document.getElementById('reveal-view'),
+
+        // Masthead & Roster Actions
+        btnLoadSample: document.getElementById('btn-load-sample'),
+        btnImportJson: document.getElementById('btn-import-json'),
+        btnExportJson: document.getElementById('btn-export-json'),
+        btnImportJsonSide: document.getElementById('btn-import-json-side'),
+        btnExportJsonSide: document.getElementById('btn-export-json-side'),
+        btnClearAll: document.getElementById('btn-clear-all'),
+        importFileInput: document.getElementById('import-file-input'),
+
+        // Event inputs
+        eventTitle: document.getElementById('event-title'),
+        eventBudget: document.getElementById('event-budget'),
+        eventDate: document.getElementById('event-date'),
+        eventNotes: document.getElementById('event-notes'),
+
+        // Participants
+        addParticipantForm: document.getElementById('add-participant-form'),
+        newPersonName: document.getElementById('new-person-name'),
+        newPersonWishlist: document.getElementById('new-person-wishlist'),
+        btnAddParticipant: document.getElementById('btn-add-participant'),
+        participantList: document.getElementById('participant-list'),
+        participantCount: document.getElementById('participant-count'),
+
+        // Exclusions
+        exclPersonA: document.getElementById('excl-person-a'),
+        exclType: document.getElementById('excl-type'),
+        exclPersonB: document.getElementById('excl-person-b'),
+        btnAddExclusion: document.getElementById('btn-add-exclusion'),
+        exclusionList: document.getElementById('exclusion-list'),
+        exclusionCount: document.getElementById('exclusion-count'),
+
+        // Draw & Lock
+        drawErrorBox: document.getElementById('draw-error-box'),
+        btnDrawNames: document.getElementById('btn-draw-names'),
+        btnToggleLock: document.getElementById('btn-toggle-lock'),
+        drawStatusNote: document.getElementById('draw-status-note'),
+
+        // Blind Distribution
+        distributionPanel: document.getElementById('distribution-panel'),
+        sentProgressMeta: document.getElementById('sent-progress-meta'),
+        baseUrlInput: document.getElementById('base-url-input'),
+        btnResetBaseUrl: document.getElementById('btn-reset-base-url'),
+        fileProtocolWarning: document.getElementById('file-protocol-warning'),
+        shareList: document.getElementById('share-list'),
+        btnOrganizerPeek: document.getElementById('btn-organizer-peek'),
+        peekContainer: document.getElementById('peek-container'),
+        peekTable: document.getElementById('peek-table'),
+        btnHidePeek: document.getElementById('btn-hide-peek'),
+
+        // Reveal View
+        previewStrip: document.getElementById('preview-strip'),
+        previewStripText: document.getElementById('preview-strip-text'),
+        btnExitPreview: document.getElementById('btn-exit-preview'),
+        revealCardValid: document.getElementById('reveal-card-valid'),
+        revealCardError: document.getElementById('reveal-card-error'),
+        revEventTitle: document.getElementById('rev-event-title'),
+        revDetailsLine: document.getElementById('rev-details-line'),
+        revealSealedState: document.getElementById('reveal-sealed-state'),
+        revealOpenState: document.getElementById('reveal-open-state'),
+        revForLine: document.getElementById('rev-for-line'),
+        btnOpenAssignment: document.getElementById('btn-open-assignment'),
+        revRecipientName: document.getElementById('rev-recipient-name'),
+        revWishlistText: document.getElementById('rev-wishlist-text'),
+        revHostNotesWrap: document.getElementById('rev-host-notes-wrap'),
+        revHostNotesText: document.getElementById('rev-host-notes-text'),
+        btnHideAssignment: document.getElementById('btn-hide-assignment'),
+        btnErrorGoSetup: document.getElementById('btn-error-go-setup'),
+        revealFooter: document.getElementById('reveal-footer'),
+        btnCreateOwn: document.getElementById('btn-create-own'),
+
+        // Modal, Toast & Canvas
+        modal: document.getElementById('custom-modal'),
+        modalTitle: document.getElementById('modal-title'),
+        modalBody: document.getElementById('modal-body'),
+        modalCancel: document.getElementById('modal-cancel'),
+        modalConfirm: document.getElementById('modal-confirm'),
+        toastRegion: document.getElementById('toast-region'),
+        flecksCanvas: document.getElementById('flecks-canvas')
+      };
+
+      /* ======================================================================
+         4. UTILITIES (Toast, Confirmation Modal, Clipboard)
+         ====================================================================== */
+      function showToast(message) {
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.textContent = message;
+        els.toastRegion.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      let pendingConfirmAction = null;
+      function openConfirm({ title, message, confirmLabel = 'Continue', onConfirm }) {
+        els.modalTitle.textContent = title;
+        els.modalBody.textContent = message;
+        els.modalConfirm.textContent = confirmLabel;
+        pendingConfirmAction = onConfirm;
+        els.modal.classList.remove('hidden');
+        els.modalCancel.focus();
+      }
+
+      function closeConfirm() {
+        els.modal.classList.add('hidden');
+        pendingConfirmAction = null;
+      }
+
+      els.modalCancel.addEventListener('click', closeConfirm);
+      els.modalConfirm.addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+      els.modal.addEventListener('click', (e) => {
+        if (e.target === els.modal) closeConfirm();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !els.modal.classList.contains('hidden')) {
+          closeConfirm();
+        }
+      });
+
+      /**
+       * Reliable clipboard copy using execCommand with navigator.clipboard fallback.
+       */
+      function copyText(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-9999px';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (ok) return true;
+        } catch (err) {
+          // Fall through
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
+        return false;
+      }
+
+      /* ======================================================================
+         5. SMART MATCHING SOLVER (Randomized MRV Backtracking)
+         ====================================================================== */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      /**
+       * Solves for a valid Secret Santa derangement respecting all mutual & one-way exclusions.
+       */
+      function solveDraw(participants, exclusions) {
+        const n = participants.length;
+        if (n < 2) {
+          return { error: 'Add at least two participants before drawing names.' };
+        }
+
+        const forbidden = new Map();
+        participants.forEach((p) => forbidden.set(p.id, new Set([p.id])));
+
+        exclusions.forEach((rule) => {
+          if (forbidden.has(rule.fromId)) forbidden.get(rule.fromId).add(rule.toId);
+          if (rule.mutual && forbidden.has(rule.toId)) forbidden.get(rule.toId).add(rule.fromId);
+        });
+
+        const allowed = new Map();
+        for (const giver of participants) {
+          const blocked = forbidden.get(giver.id);
+          const candidates = participants
+            .filter((cand) => !blocked.has(cand.id))
+            .map((cand) => cand.id);
+
+          if (candidates.length === 0) {
+            return {
+              error: `No valid match is possible because ${giver.name} is excluded from drawing everyone else. Remove an exclusion rule and try again.`
+            };
+          }
+          allowed.set(giver.id, shuffle(candidates));
+        }
+
+        for (const target of participants) {
+          let incoming = 0;
+          for (const giver of participants) {
+            if (!forbidden.get(giver.id).has(target.id)) incoming++;
+          }
+          if (incoming === 0) {
+            return {
+              error: `No valid match is possible because nobody is allowed to draw ${target.name}. Relax the exclusion rules and try again.`
+            };
+          }
+        }
+
+        // Minimum Remaining Values ordering for rapid backtracking
+        const orderedGivers = participants.slice().sort(
+          (a, b) => allowed.get(a.id).length - allowed.get(b.id).length
+        );
+
+        const used = new Set();
+        const assignmentMap = new Map();
+        let steps = 0;
+        const MAX_STEPS = 80000;
+
+        function backtrack(idx) {
+          if (idx === n) return true;
+          if (++steps > MAX_STEPS) return false;
+
+          const giver = orderedGivers[idx];
+          const options = allowed.get(giver.id);
+
+          for (let i = 0; i < options.length; i++) {
+            const recipientId = options[i];
+            if (used.has(recipientId)) continue;
+
+            used.add(recipientId);
+            assignmentMap.set(giver.id, recipientId);
+
+            if (backtrack(idx + 1)) return true;
+
+            used.delete(recipientId);
+            assignmentMap.delete(giver.id);
+          }
+          return false;
+        }
+
+        if (!backtrack(0)) {
+          return {
+            error: 'No valid arrangement exists with the current exclusion rules. Remove one or more exclusions and try again.'
+          };
+        }
+
+        return {
+          pairs: participants.map((giver) => ({
+            giverId: giver.id,
+            recipientId: assignmentMap.get(giver.id),
+            token: '',
+            copied: false
+          }))
+        };
+      }
+
+      /* ======================================================================
+         6. TOKEN REFRESH & LOCK STATE
+         ====================================================================== */
+      function refreshTokens() {
+        if (!state.assignments) return;
+        const eventName = els.eventTitle.value.trim() || 'Secret Santa';
+        const budget = els.eventBudget.value.trim();
+        const date = els.eventDate.value.trim();
+        const notes = els.eventNotes.value.trim();
+
+        state.assignments.forEach((item) => {
+          const giver = getParticipant(item.giverId);
+          const recipient = getParticipant(item.recipientId);
+          if (!giver || !recipient) return;
+
+          const payload = {
+            e: eventName,
+            g: giver.name,
+            r: recipient.name
+          };
+          if (budget) payload.b = budget;
+          if (date) payload.d = date;
+          if (notes) payload.n = notes;
+          if (recipient.wishlist) payload.w = recipient.wishlist;
+
+          item.token = encodePayload(payload);
+        });
+      }
+
+      function invalidateDraw() {
+        if (state.assignments) {
+          state.assignments = null;
+          state.isLocked = false;
+          renderAll();
+        }
+      }
+
+      function updateLockControls() {
+        const locked = state.isLocked;
+        els.newPersonName.disabled = locked;
+        els.newPersonWishlist.disabled = locked;
+        els.btnAddParticipant.disabled = locked;
+        els.exclType.disabled = locked;
+
+        const hasParticipants = state.participants.length > 0;
+        els.exclPersonA.disabled = locked || !hasParticipants;
+        els.exclPersonB.disabled = locked || !hasParticipants;
+        els.btnAddExclusion.disabled = locked || !hasParticipants;
+
+        els.btnDrawNames.disabled = locked;
+
+        if (state.assignments) {
+          els.btnDrawNames.textContent = 'Redraw names';
+          els.btnToggleLock.classList.remove('hidden');
+          els.btnToggleLock.textContent = locked ? 'Unlock draw' : 'Lock draw';
+          els.drawStatusNote.textContent = locked
+            ? 'Draw is locked. Unlock to edit participants, change exclusions, or redraw.'
+            : 'Names are drawn. Lock the draw once you begin sending links so pairings cannot be changed accidentally.';
+        } else {
+          els.btnDrawNames.textContent = 'Draw names';
+          els.btnToggleLock.classList.add('hidden');
+          els.drawStatusNote.textContent =
+            'Pairings stay hidden so you can take part in the exchange too.';
+        }
+      }
+
+      /* ======================================================================
+         7. RENDERING — ORGANIZER VIEW
+         ====================================================================== */
+      function renderParticipants() {
+        const count = state.participants.length;
+        els.participantCount.textContent = `${count} ${count === 1 ? 'person' : 'people'}`;
+
+        if (count === 0) {
+          els.participantList.innerHTML =
+            '<div class="empty-note">No participants yet. Add names above or choose Load sample family to try it out.</div>';
+          return;
+        }
+
+        els.participantList.innerHTML = '';
+        state.participants.forEach((p) => {
+          const row = document.createElement('div');
+          row.className = 'participant-row';
+
+          if (state.editingId === p.id && !state.isLocked) {
+            const form = document.createElement('form');
+            form.className = 'inline-edit-form';
+            form.autocomplete = 'off';
+
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'field';
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.value = p.name;
+            nameInput.maxLength = 50;
+            nameInput.required = true;
+            nameInput.setAttribute('aria-label', 'Edit participant name');
+            nameWrap.appendChild(nameInput);
+
+            const wishWrap = document.createElement('div');
+            wishWrap.className = 'field';
+            const wishInput = document.createElement('input');
+            wishInput.type = 'text';
+            wishInput.value = p.wishlist || '';
+            wishInput.placeholder = 'Wishlist or notes (optional)';
+            wishInput.maxLength = 180;
+            wishInput.setAttribute('aria-label', 'Edit participant wishlist');
+            wishWrap.appendChild(wishInput);
+
+            const actions = document.createElement('div');
+            actions.className = 'row-actions';
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'submit';
+            saveBtn.className = 'btn btn-ink';
+            saveBtn.style.minHeight = '36px';
+            saveBtn.style.padding = '6px 14px';
+            saveBtn.textContent = 'Save';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn-text btn-text-muted';
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.addEventListener('click', () => {
+              state.editingId = null;
+              renderParticipants();
+            });
+
+            actions.appendChild(saveBtn);
+            actions.appendChild(cancelBtn);
+
+            form.appendChild(nameWrap);
+            form.appendChild(wishWrap);
+            form.appendChild(actions);
+
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const cleanName = nameInput.value.trim();
+              const cleanWish = wishInput.value.trim();
+              if (!cleanName) return;
+
+              const duplicate = state.participants.some(
+                (other) => other.id !== p.id && other.name.toLowerCase() === cleanName.toLowerCase()
+              );
+              if (duplicate) {
+                showToast(`${cleanName} is already on the list.`);
+                return;
+              }
+
+              p.name = cleanName;
+              p.wishlist = cleanWish;
+              state.editingId = null;
+              refreshTokens();
+              renderAll();
+              showToast(`Updated ${cleanName}.`);
+            });
+
+            row.appendChild(form);
+            els.participantList.appendChild(row);
+            setTimeout(() => nameInput.focus(), 0);
+            return;
+          }
+
+          const main = document.createElement('div');
+          main.className = 'participant-main';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'participant-name';
+          nameEl.textContent = p.name;
+          main.appendChild(nameEl);
+
+          if (p.wishlist) {
+            const wishEl = document.createElement('div');
+            wishEl.className = 'participant-wishlist';
+            wishEl.textContent = p.wishlist;
+            main.appendChild(wishEl);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'row-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-text btn-text-muted';
+          editBtn.textContent = 'Edit';
+          editBtn.disabled = state.isLocked;
+          editBtn.addEventListener('click', () => {
+            state.editingId = p.id;
+            renderParticipants();
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'btn-text btn-text-muted btn-text-danger';
+          removeBtn.textContent = 'Remove';
+          removeBtn.disabled = state.isLocked;
+          removeBtn.addEventListener('click', () => {
+            state.participants = state.participants.filter((x) => x.id !== p.id);
+            state.exclusions = state.exclusions.filter((r) => r.fromId !== p.id && r.toId !== p.id);
+            if (state.editingId === p.id) state.editingId = null;
+            invalidateDraw();
+            renderAll();
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(removeBtn);
+
+          row.appendChild(main);
+          row.appendChild(actions);
+          els.participantList.appendChild(row);
+        });
+      }
+
+      function renderExclusionControls() {
+        const prevA = els.exclPersonA.value;
+        const prevB = els.exclPersonB.value;
+
+        els.exclPersonA.innerHTML = '';
+        els.exclPersonB.innerHTML = '';
+
+        if (state.participants.length === 0) {
+          els.exclPersonA.add(new Option('Add participants first', ''));
+          els.exclPersonB.add(new Option('Add participants first', ''));
+        } else {
+          state.participants.forEach((p) => {
+            els.exclPersonA.add(new Option(p.name, p.id));
+            els.exclPersonB.add(new Option(p.name, p.id));
+          });
+
+          if (state.participants.some((p) => p.id === prevA)) {
+            els.exclPersonA.value = prevA;
+          }
+          if (state.participants.some((p) => p.id === prevB)) {
+            els.exclPersonB.value = prevB;
+          } else if (state.participants.length > 1) {
+            els.exclPersonB.selectedIndex = 1;
+          }
+        }
+
+        const count = state.exclusions.length;
+        els.exclusionCount.textContent = `${count} ${count === 1 ? 'rule' : 'rules'}`;
+
+        if (count === 0) {
+          els.exclusionList.innerHTML =
+            '<div class="empty-note">No exclusions set. Anyone may draw anyone else.</div>';
+          return;
+        }
+
+        els.exclusionList.innerHTML = '';
+        state.exclusions.forEach((rule) => {
+          const personA = getParticipant(rule.fromId);
+          const personB = getParticipant(rule.toId);
+          if (!personA || !personB) return;
+
+          const row = document.createElement('div');
+          row.className = 'exclusion-row';
+
+          const text = document.createElement('div');
+          if (rule.mutual) {
+            text.innerHTML = '';
+            const a = document.createElement('span');
+            a.textContent = personA.name;
+            const rel1 = document.createElement('span');
+            rel1.className = 'exclusion-relation';
+            rel1.textContent = ' and ';
+            const b = document.createElement('span');
+            b.textContent = personB.name;
+            const rel2 = document.createElement('span');
+            rel2.className = 'exclusion-relation';
+            rel2.textContent = ' cannot draw each other';
+            text.append(a, rel1, b, rel2);
+          } else {
+            const a = document.createElement('span');
+            a.textContent = personA.name;
+            const rel = document.createElement('span');
+            rel.className = 'exclusion-relation';
+            rel.textContent = ' cannot draw ';
+            const b = document.createElement('span');
+            b.textContent = personB.name;
+            text.append(a, rel, b);
+          }
+
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'btn-text btn-text-muted btn-text-danger';
+          rmBtn.textContent = 'Remove';
+          rmBtn.disabled = state.isLocked;
+          rmBtn.addEventListener('click', () => {
+            state.exclusions = state.exclusions.filter((r) => r.id !== rule.id);
+            invalidateDraw();
+            renderAll();
+          });
+
+          row.appendChild(text);
+          row.appendChild(rmBtn);
+          els.exclusionList.appendChild(row);
+        });
+      }
+
+      function buildShareUrl(token) {
+        const rawBase = els.baseUrlInput.value.trim() || window.location.href.split('#')[0];
+        return `${rawBase.split('#')[0]}#s=${token}`;
+      }
+
+      function updateFileProtocolNotice() {
+        const val = els.baseUrlInput.value.trim();
+        const isFile = val.startsWith('file://') || (!val && window.location.protocol === 'file:');
+        els.fileProtocolWarning.classList.toggle('hidden', !isFile);
+      }
+
+      function renderDistribution() {
+        if (!state.assignments || state.assignments.length === 0) {
+          els.distributionPanel.classList.add('hidden');
+          return;
+        }
+
+        els.distributionPanel.classList.remove('hidden');
+        els.peekContainer.classList.add('hidden');
+        updateFileProtocolNotice();
+
+        const copiedCount = state.assignments.filter((a) => a.copied).length;
+        els.sentProgressMeta.textContent = `${copiedCount} of ${state.assignments.length} copied`;
+
+        els.shareList.innerHTML = '';
+        state.assignments.forEach((item) => {
+          const giver = getParticipant(item.giverId);
+          if (!giver) return;
+
+          const row = document.createElement('div');
+          row.className = 'share-row';
+
+          const personDiv = document.createElement('div');
+          personDiv.className = 'share-person';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'participant-name';
+          nameSpan.textContent = giver.name;
+          personDiv.appendChild(nameSpan);
+
+          if (item.copied) {
+            const copiedEl = document.createElement('span');
+            copiedEl.className = 'copied-mark';
+            copiedEl.textContent = 'Copied';
+            personDiv.appendChild(copiedEl);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'share-actions';
+
+          const btnLink = document.createElement('button');
+          btnLink.type = 'button';
+          btnLink.className = 'btn-text';
+          btnLink.textContent = 'Copy link';
+          btnLink.addEventListener('click', () => {
+            copyText(buildShareUrl(item.token));
+            item.copied = true;
+            renderDistribution();
+            showToast(`Copied link for ${giver.name}.`);
+          });
+
+          const btnMsg = document.createElement('button');
+          btnMsg.type = 'button';
+          btnMsg.className = 'btn-text';
+          btnMsg.textContent = 'Copy message';
+          btnMsg.addEventListener('click', () => {
+            const url = buildShareUrl(item.token);
+            const eventName = els.eventTitle.value.trim() || 'Secret Santa';
+            const date = els.eventDate.value.trim();
+            const budget = els.eventBudget.value.trim();
+
+            const details = [date, budget ? `Budget: ${budget}` : ''].filter(Boolean).join(' · ');
+            const msg = details
+              ? `Hi ${giver.name}, you're invited to ${eventName} (${details}). Open your private link to see who you drew: ${url}`
+              : `Hi ${giver.name}, you're invited to ${eventName}. Open your private link to see who you drew: ${url}`;
+
+            copyText(msg);
+            item.copied = true;
+            renderDistribution();
+            showToast(`Copied message for ${giver.name}.`);
+          });
+
+          const btnPreview = document.createElement('button');
+          btnPreview.type = 'button';
+          btnPreview.className = 'btn-text btn-text-muted';
+          btnPreview.textContent = 'Preview';
+          btnPreview.addEventListener('click', () => {
+            openConfirm({
+              title: `Preview ${giver.name}'s link?`,
+              message: `Opening the assignment inside preview mode will reveal who ${giver.name} drew. Continue only if you are testing the invitation or do not mind seeing this match.`,
+              confirmLabel: 'Open preview',
+              onConfirm: () => showRevealFromToken(item.token, giver.name)
+            });
+          });
+
+          actions.append(btnLink, btnMsg, btnPreview);
+          row.append(personDiv, actions);
+          els.shareList.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        renderParticipants();
+        renderExclusionControls();
+        updateLockControls();
+        renderDistribution();
+      }
+
+      /* ======================================================================
+         8. ORGANIZER EVENT HANDLERS
+         ====================================================================== */
+      els.addParticipantForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (state.isLocked) return;
+
+        const name = els.newPersonName.value.trim();
+        const wishlist = els.newPersonWishlist.value.trim();
+        if (!name) return;
+
+        if (state.participants.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+          showToast(`${name} is already on the list.`);
+          return;
+        }
+
+        state.participants.push({ id: createId('p'), name, wishlist });
+        els.newPersonName.value = '';
+        els.newPersonWishlist.value = '';
+        els.drawErrorBox.classList.add('hidden');
+        invalidateDraw();
+        renderAll();
+        els.newPersonName.focus();
+      });
+
+      els.btnAddExclusion.addEventListener('click', () => {
+        if (state.isLocked) return;
+        const fromId = els.exclPersonA.value;
+        const toId = els.exclPersonB.value;
+        const mutual = els.exclType.value === 'mutual';
+        if (!fromId || !toId) return;
+
+        if (fromId === toId) {
+          showToast('Participants are already prevented from drawing themselves.');
+          return;
+        }
+
+        const exists = state.exclusions.some((r) => {
+          if (r.fromId === fromId && r.toId === toId) return true;
+          if (r.mutual && r.fromId === toId && r.toId === fromId) return true;
+          return false;
+        });
+
+        if (exists) {
+          showToast('That exclusion rule is already listed.');
+          return;
+        }
+
+        state.exclusions.push({ id: createId('ex'), fromId, toId, mutual });
+        els.drawErrorBox.classList.add('hidden');
+        invalidateDraw();
+        renderAll();
+      });
+
+      // Live-update encoded tokens when event metadata changes
+      [els.eventTitle, els.eventBudget, els.eventDate, els.eventNotes].forEach((field) => {
+        field.addEventListener('input', refreshTokens);
+      });
+
+      function runDraw() {
+        els.drawErrorBox.classList.add('hidden');
+        const result = solveDraw(state.participants, state.exclusions);
+
+        if (result.error) {
+          els.drawErrorBox.textContent = result.error;
+          els.drawErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        state.editingId = null;
+        state.assignments = result.pairs;
+        state.isLocked = false;
+        refreshTokens();
+        renderAll();
+        showToast('Names drawn. Secret links are ready.');
+        els.distributionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      els.btnDrawNames.addEventListener('click', () => {
+        if (state.isLocked) return;
+        if (state.assignments) {
+          openConfirm({
+            title: 'Redraw all names?',
+            message: 'This creates a new set of pairings. Any links you have already sent will no longer match the new draw.',
+            confirmLabel: 'Redraw names',
+            onConfirm: runDraw
+          });
+        } else {
+          runDraw();
+        }
+      });
+
+      els.btnToggleLock.addEventListener('click', () => {
+        if (!state.assignments) return;
+        state.isLocked = !state.isLocked;
+        if (state.isLocked) state.editingId = null;
+        renderAll();
+        showToast(state.isLocked ? 'Draw locked.' : 'Draw unlocked.');
+      });
+
+      // Base URL initialization & reset
+      els.baseUrlInput.value = window.location.href.split('#')[0];
+      els.baseUrlInput.addEventListener('input', updateFileProtocolNotice);
+      els.btnResetBaseUrl.addEventListener('click', () => {
+        els.baseUrlInput.value = window.location.href.split('#')[0];
+        updateFileProtocolNotice();
+        showToast('Base URL reset to current page.');
+      });
+
+      // Emergency Organizer Peek
+      els.btnOrganizerPeek.addEventListener('click', () => {
+        if (!state.assignments) return;
+        openConfirm({
+          title: 'Reveal all pairings?',
+          message: 'This displays every giver and recipient on your screen. Use this only if someone misplaced their link or you need to verify the draw.',
+          confirmLabel: 'Show pairings',
+          onConfirm: () => {
+            els.peekTable.innerHTML = '';
+            state.assignments.forEach((item) => {
+              const giver = getParticipant(item.giverId);
+              const recipient = getParticipant(item.recipientId);
+              if (!giver || !recipient) return;
+
+              const row = document.createElement('div');
+              row.className = 'peek-row';
+
+              const left = document.createElement('span');
+              left.className = 'peek-giver';
+              left.textContent = giver.name;
+
+              const right = document.createElement('span');
+              right.className = 'peek-recipient';
+              right.textContent = `gives to ${recipient.name}`;
+
+              row.append(left, right);
+              els.peekTable.appendChild(row);
+            });
+            els.peekContainer.classList.remove('hidden');
+          }
+        });
+      });
+
+      els.btnHidePeek.addEventListener('click', () => {
+        els.peekContainer.classList.add('hidden');
+      });
+
+      /* ======================================================================
+         9. SAMPLE FAMILY, IMPORT / EXPORT JSON, CLEAR ALL
+         ====================================================================== */
+      function loadSampleFamily() {
+        els.eventTitle.value = 'Family Secret Santa';
+        els.eventBudget.value = '$50';
+        els.eventDate.value = "December 25 · Grandma's House";
+        els.eventNotes.value = 'Please wrap your gift without a "From" tag. Homemade treats and thoughtful secondhand finds are always welcome.';
+
+        state.participants = [
+          { id: 'p_elena', name: 'Elena (Mom)', wishlist: 'Cold-pressed olive oil, linen garden apron, jazz records' },
+          { id: 'p_arthur', name: 'Arthur (Dad)', wishlist: 'Whole-bean dark roast coffee, wool socks, maritime history' },
+          { id: 'p_maya', name: 'Maya', wishlist: 'Ceremonial matcha, unscented beeswax tapers, canvas tote' },
+          { id: 'p_liam', name: 'Liam', wishlist: 'Small-batch hot sauce, enamel camp mug, strategy board games' },
+          { id: 'p_clara', name: 'Aunt Clara', wishlist: 'Loose-leaf chamomile tea, cold-press watercolor pad' },
+          { id: 'p_leo', name: 'Leo', wishlist: 'Single-origin dark chocolate, pocket field notebooks' }
+        ];
+        state.exclusions = [
+          { id: 'ex_1', fromId: 'p_elena', toId: 'p_arthur', mutual: true },
+          { id: 'ex_2', fromId: 'p_maya', toId: 'p_liam', mutual: true }
+        ];
+        state.editingId = null;
+        state.assignments = null;
+        state.isLocked = false;
+        els.drawErrorBox.classList.add('hidden');
+        renderAll();
+        showToast('Loaded sample family with 6 participants.');
+      }
+
+      els.btnLoadSample.addEventListener('click', () => {
+        if (state.participants.length > 0) {
+          openConfirm({
+            title: 'Load sample family?',
+            message: 'This replaces your current participant list and exclusions with sample entries.',
+            confirmLabel: 'Load sample',
+            onConfirm: loadSampleFamily
+          });
+        } else {
+          loadSampleFamily();
+        }
+      });
+
+      function exportJson() {
+        const data = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          event: {
+            title: els.eventTitle.value.trim(),
+            budget: els.eventBudget.value.trim(),
+            date: els.eventDate.value.trim(),
+            notes: els.eventNotes.value.trim()
+          },
+          participants: state.participants,
+          exclusions: state.exclusions
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const slug = (data.event.title || 'secret-santa')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+        link.href = url;
+        link.download = `${slug || 'secret-santa'}-roster.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Roster exported as JSON.');
+      }
+
+      function triggerImport() {
+        els.importFileInput.value = '';
+        els.importFileInput.click();
+      }
+
+      els.btnExportJson.addEventListener('click', exportJson);
+      els.btnExportJsonSide.addEventListener('click', exportJson);
+      els.btnImportJson.addEventListener('click', triggerImport);
+      els.btnImportJsonSide.addEventListener('click', triggerImport);
+
+      els.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.participants)) {
+              throw new Error('Invalid format');
+            }
+
+            if (parsed.event) {
+              els.eventTitle.value = parsed.event.title || '';
+              els.eventBudget.value = parsed.event.budget || '';
+              els.eventDate.value = parsed.event.date || '';
+              els.eventNotes.value = parsed.event.notes || '';
+            }
+
+            state.participants = parsed.participants
+              .filter((p) => p && typeof p.name === 'string' && p.name.trim())
+              .map((p) => ({
+                id: p.id || createId('p'),
+                name: p.name.trim(),
+                wishlist: typeof p.wishlist === 'string' ? p.wishlist.trim() : ''
+              }));
+
+            const validIds = new Set(state.participants.map((p) => p.id));
+            state.exclusions = Array.isArray(parsed.exclusions)
+              ? parsed.exclusions
+                  .filter((r) => r && validIds.has(r.fromId) && validIds.has(r.toId) && r.fromId !== r.toId)
+                  .map((r) => ({
+                    id: r.id || createId('ex'),
+                    fromId: r.fromId,
+                    toId: r.toId,
+                    mutual: Boolean(r.mutual)
+                  }))
+              : [];
+
+            state.editingId = null;
+            state.assignments = null;
+            state.isLocked = false;
+            els.drawErrorBox.classList.add('hidden');
+            renderAll();
+            showToast(`Imported ${state.participants.length} participants.`);
+          } catch (err) {
+            showToast('Could not read that file. Choose a valid Secret Santa JSON export.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      els.btnClearAll.addEventListener('click', () => {
+        openConfirm({
+          title: 'Clear all participants and rules?',
+          message: 'This removes everyone from the current roster and clears any drawn links.',
+          confirmLabel: 'Clear everything',
+          onConfirm: () => {
+            state.participants = [];
+            state.exclusions = [];
+            state.editingId = null;
+            state.assignments = null;
+            state.isLocked = false;
+            els.drawErrorBox.classList.add('hidden');
+            renderAll();
+            showToast('Roster cleared.');
+          }
+        });
+      });
+
+      /* ======================================================================
+         10. MODE 2: PARTICIPANT REVEAL VIEW & HASH ROUTING
+         ====================================================================== */
+      function populateReveal(payload) {
+        els.revealCardError.classList.add('hidden');
+        els.revealCardValid.classList.remove('hidden');
+
+        els.revealSealedState.classList.remove('hidden');
+        els.revealOpenState.classList.add('hidden');
+
+        els.revEventTitle.textContent = payload.e || 'Secret Santa';
+
+        const metaParts = [];
+        if (payload.d) metaParts.push(payload.d);
+        if (payload.b) metaParts.push(`Budget: ${payload.b}`);
+
+        if (metaParts.length > 0) {
+          els.revDetailsLine.textContent = metaParts.join(' · ');
+          els.revDetailsLine.classList.remove('hidden');
+        } else {
+          els.revDetailsLine.classList.add('hidden');
+        }
+
+        els.revForLine.textContent = `For ${payload.g}`;
+        els.revRecipientName.textContent = payload.r;
+        els.revWishlistText.textContent = payload.w
+          ? payload.w
+          : 'No wishlist notes were added. Feel free to choose a thoughtful surprise.';
+
+        if (payload.n) {
+          els.revHostNotesText.textContent = payload.n;
+          els.revHostNotesWrap.classList.remove('hidden');
+        } else {
+          els.revHostNotesWrap.classList.add('hidden');
+        }
+      }
+
+      function showRevealFromToken(token, previewGiverName) {
+        state.isPreviewMode = Boolean(previewGiverName);
+        els.organizerView.classList.add('hidden');
+        els.revealView.classList.remove('hidden');
+
+        if (state.isPreviewMode) {
+          els.previewStrip.classList.remove('hidden');
+          els.previewStripText.textContent = `Previewing link for ${previewGiverName}`;
+          els.revealFooter.classList.add('hidden');
+        } else {
+          els.previewStrip.classList.add('hidden');
+          els.revealFooter.classList.remove('hidden');
+        }
+
+        try {
+          const payload = decodePayload(token);
+          populateReveal(payload);
+        } catch (err) {
+          els.revealCardValid.classList.add('hidden');
+          els.revealCardError.classList.remove('hidden');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showOrganizer(clearHash) {
+        state.isPreviewMode = false;
+        stopPaperFlecks();
+        els.revealView.classList.add('hidden');
+        els.organizerView.classList.remove('hidden');
+
+        if (clearHash && window.location.hash) {
+          try {
+            history.replaceState(null, '', window.location.href.split('#')[0]);
+          } catch (err) {
+            window.location.hash = '';
+          }
+        }
+      }
+
+      els.btnOpenAssignment.addEventListener('click', () => {
+        els.revealSealedState.classList.add('hidden');
+        els.revealOpenState.classList.remove('hidden');
+        launchPaperFlecks();
+      });
+
+      els.btnHideAssignment.addEventListener('click', () => {
+        els.revealOpenState.classList.add('hidden');
+        els.revealSealedState.classList.remove('hidden');
+      });
+
+      els.btnExitPreview.addEventListener('click', () => showOrganizer(false));
+      els.btnCreateOwn.addEventListener('click', () => showOrganizer(true));
+      els.btnErrorGoSetup.addEventListener('click', () => showOrganizer(true));
+
+      function handleRoute() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#s=') && hash.length > 3) {
+          showRevealFromToken(hash.slice(3), null);
+        } else if (!state.isPreviewMode) {
+          showOrganizer(false);
+        }
+      }
+
+      window.addEventListener('hashchange', handleRoute);
+
+      /* ======================================================================
+         11. RESTRAINED DRIFTING GOLD & CRIMSON PAPER FLECKS ANIMATION
+         ====================================================================== */
+      let flecksAnimId = null;
+
+      function stopPaperFlecks() {
+        if (flecksAnimId) {
+          cancelAnimationFrame(flecksAnimId);
+          flecksAnimId = null;
+        }
+        els.flecksCanvas.classList.add('hidden');
+      }
+
+      function launchPaperFlecks() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        stopPaperFlecks();
+
+        const canvas = els.flecksCanvas;
+        const ctx = canvas.getContext('2d');
+        canvas.classList.remove('hidden');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const palette = ['#B8934A', '#9B2926', '#CBB585', '#7D1F1C', '#D8C9AA'];
+        const count = Math.min(54, Math.max(28, Math.floor(window.innerWidth / 24)));
+        const flecks = [];
+
+        for (let i = 0; i < count; i++) {
+          flecks.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.45,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: 0.9 + Math.random() * 1.15,
+            swayAmp: 0.4 + Math.random() * 0.8,
+            swayPhase: Math.random() * Math.PI * 2,
+            w: 4 + Math.random() * 4.5,
+            h: 2.5 + Math.random() * 3,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.045,
+            color: palette[i % palette.length],
+            alpha: 0.82
+          });
+        }
+
+        const start = performance.now();
+        const duration = 4600;
+
+        function frame(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          let visible = 0;
+          for (let i = 0; i < flecks.length; i++) {
+            const f = flecks[i];
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(elapsed * 0.002 + f.swayPhase) * f.swayAmp;
+            f.angle += f.spin;
+
+            let opacity = f.alpha;
+            if (elapsed > 3100) {
+              opacity = Math.max(0, f.alpha * (1 - (elapsed - 3100) / (duration - 3100)));
+            }
+
+            if (opacity > 0 && f.y < canvas.height + 24) {
+              visible++;
+              ctx.save();
+              ctx.globalAlpha = opacity;
+              ctx.translate(f.x, f.y);
+              ctx.rotate(f.angle);
+              ctx.fillStyle = f.color;
+              ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+              ctx.restore();
+            }
+          }
+
+          if (visible > 0 && elapsed < duration) {
+            flecksAnimId = requestAnimationFrame(frame);
+          } else {
+            stopPaperFlecks();
+          }
+        }
+
+        flecksAnimId = requestAnimationFrame(frame);
+      }
+
+      /* ======================================================================
+         12. INITIALIZE
+         ====================================================================== */
+      renderAll();
+      handleRoute();
+    })();
+  </script>
+</body>
+</html>
