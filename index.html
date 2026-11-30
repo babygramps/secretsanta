@@ -3,30 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Secret Santa</title>
+  <title>~*~ Official Family Secret Santa '98 ~*~</title>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS — EDITORIAL STATIONERY & LETTERPRESS PALETTE
+       1996-1999 GEOCITIES HOLIDAY DESIGN TOKENS & RESET
        ========================================================================== */
     :root {
-      --paper: #F6F2E9;
-      --paper-subtle: #EFEAE0;
-      --ink: #1A241E;
-      --ink-muted: #5A635C;
-      --accent: #9B2926;
-      --accent-hover: #7D1F1C;
-      --gold-fleck: #B8934A;
-      --rule: #D8D0C0;
-      --rule-strong: #B8AE9A;
-      --error-ink: #8C1D1A;
-      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --bg-night: #000033;
+      --bg-panel: #00143D;
+      --bg-panel-alt: #002211;
+      --bg-silver: #C0C0C0;
+      --bg-silver-light: #DFDFDF;
+      --bg-silver-dark: #808080;
+      --festive-red: #CC0000;
+      --festive-red-bright: #FF2222;
+      --festive-green: #006600;
+      --festive-green-bright: #00AA00;
+      --festive-gold: #FFD700;
+      --text-white: #FFFFFF;
+      --text-cream: #FFF8DC;
+      --text-black: #000000;
+      --text-cyan: #66FFFF;
+      --font-comic: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive, sans-serif;
+      --font-serif: 'Times New Roman', Times, Georgia, serif;
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-ui: Verdana, Arial, Helvetica, sans-serif;
     }
 
-    /* ==========================================================================
-       BASE RESET & PAPER CANVAS
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -35,745 +38,53 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-night);
+      /* Pure CSS starry midnight sky tile (zero external images) */
+      background-image:
+        radial-gradient(2px 2px at 18px 24px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 74px 48px, #FFE885 70%, transparent 100%),
+        radial-gradient(2px 2px at 112px 14px, #99CCFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 42px 92px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(2px 2px at 138px 86px, #FFD700 70%, transparent 100%),
+        radial-gradient(1px 1px at 88px 118px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 16px 132px, #CCEEFF 70%, transparent 100%);
+      background-size: 160px 150px;
+      color: var(--text-cream);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
       overflow-x: hidden;
+    }
+
+    /* Subtle twinkling star overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 55px 35px, #FFD700 60%, transparent 100%),
+        radial-gradient(2px 2px at 145px 105px, #FFFFFF 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 95px 75px, #88FFFF 60%, transparent 100%);
+      background-size: 190px 170px;
+      animation: starTwinkle 2.8s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 0.95; }
     }
 
     .hidden {
       display: none !important;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
     /* ==========================================================================
-       PAGE SHELL & TOP BAR
+       FULL-SCREEN FALLING SNOW & CONFETTI CANVAS
        ========================================================================== */
-    .page-shell {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 24px 80px;
-    }
-
-    .masthead {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--ink);
-      margin-bottom: 36px;
-    }
-
-    .masthead-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
-      font-weight: 400;
-      font-style: normal;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .masthead-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 20px;
-    }
-
-    /* ==========================================================================
-       ASYMMETRIC EDITORIAL TWO-COLUMN GRID
-       ========================================================================== */
-    .editorial-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 44px;
-    }
-
-    @media (min-width: 860px) {
-      .editorial-grid {
-        grid-template-columns: 336px 1fr;
-        gap: 0;
-        align-items: start;
-      }
-
-      .col-left {
-        padding-right: 40px;
-        border-right: 1px solid var(--rule);
-      }
-
-      .col-right {
-        padding-left: 44px;
-      }
-    }
-
-    /* ==========================================================================
-       SECTIONS & EDITORIAL TYPOGRAPHY (NO CARDS, NO EYEBROWS, NO NUMBERS)
-       ========================================================================== */
-    .editorial-section {
-      padding-bottom: 36px;
-      margin-bottom: 36px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .editorial-section:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .section-heading {
-      font-family: var(--font-serif);
-      font-size: 1.38rem;
-      font-weight: 400;
-      font-style: normal;
-      letter-spacing: -0.01em;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .section-meta {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    .section-lead {
-      margin: -10px 0 20px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      max-width: 58ch;
-    }
-
-    /* ==========================================================================
-       FORM INPUTS — CLEAN HAIRLINE EDITORIAL STYLE
-       ========================================================================== */
-    .field-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    label {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .field-note {
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-
-    input[type="text"],
-    input[type="url"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 9px 2px;
-      border: none;
-      border-bottom: 1px solid var(--rule-strong);
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="url"]:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-      border-bottom-color: var(--ink);
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: #8C928B;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 70px;
-      line-height: 1.5;
-    }
-
-    select {
-      cursor: pointer;
-      padding-right: 18px;
-    }
-
-    input:disabled,
-    textarea:disabled,
-    select:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .mono-input {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-
-    /* ==========================================================================
-       BUTTONS — RESTRAINED LETTERPRESS & TEXT ACTIONS (NO ARROWS, NO PILLS)
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 20px;
-      min-height: 40px;
-      border-radius: 2px;
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .btn:hover:not(:disabled) {
-      background-color: var(--paper-subtle);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FAF8F4;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #FAF8F4;
-    }
-
-    .btn-ink {
-      background-color: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
-    }
-
-    .btn-ink:hover:not(:disabled) {
-      background-color: #2B3A31;
-      border-color: #2B3A31;
-      color: var(--paper);
-    }
-
-    .btn-subtle {
-      border-color: var(--rule-strong);
-      color: var(--ink);
-      padding: 7px 14px;
-      min-height: 36px;
-      font-size: 0.85rem;
-    }
-
-    .btn-text {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      padding: 6px 2px;
-      min-height: 36px;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: underline;
-      text-decoration-color: var(--rule-strong);
-      text-underline-offset: 4px;
-      transition: color 0.15s ease, text-decoration-color 0.15s ease;
-    }
-
-    .btn-text:hover:not(:disabled) {
-      color: var(--accent);
-      text-decoration-color: var(--accent);
-    }
-
-    .btn-text-muted {
-      color: var(--ink-muted);
-    }
-
-    .btn-text-danger:hover:not(:disabled) {
-      color: var(--error-ink);
-      text-decoration-color: var(--error-ink);
-    }
-
-    .btn-text:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* ==========================================================================
-       PARTICIPANT ENTRY & TABULAR HAIRLINE LIST
-       ========================================================================== */
-    .add-participant-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    @media (min-width: 580px) {
-      .add-participant-grid {
-        grid-template-columns: 1fr 1.45fr auto;
-        align-items: end;
-      }
-    }
-
-    .hairline-list {
-      border-top: 1px solid var(--rule);
-    }
-
-    .participant-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .participant-main {
-      flex: 1 1 220px;
-      min-width: 0;
-    }
-
-    .participant-name {
-      font-family: var(--font-serif);
-      font-size: 1.08rem;
-      color: var(--ink);
-      word-break: break-word;
-    }
-
-    .participant-wishlist {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .inline-edit-form {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 4px 0;
-    }
-
-    @media (min-width: 580px) {
-      .inline-edit-form {
-        grid-template-columns: 1fr 1.4fr auto;
-        align-items: end;
-      }
-    }
-
-    .empty-note {
-      padding: 18px 0;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    /* ==========================================================================
-       EXCLUSION RULES
-       ========================================================================== */
-    .exclusion-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .exclusion-grid {
-        grid-template-columns: 1fr 1.1fr 1fr auto;
-        align-items: end;
-      }
-    }
-
-    .exclusion-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.93rem;
-    }
-
-    .exclusion-relation {
-      color: var(--ink-muted);
-    }
-
-    /* ==========================================================================
-       DRAW CONTROLS & MESSAGES
-       ========================================================================== */
-    .notice-inline {
-      padding: 12px 0 12px 14px;
-      border-left: 2px solid var(--error-ink);
-      color: var(--error-ink);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
-
-    .notice-info {
-      border-left-color: var(--ink);
-      color: var(--ink-muted);
-    }
-
-    .draw-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 18px;
-    }
-
-    .lock-note {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      margin-top: 12px;
-    }
-
-    /* ==========================================================================
-       BLIND LINK DISTRIBUTION
-       ========================================================================== */
-    .base-url-block {
-      margin-bottom: 24px;
-    }
-
-    .base-url-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 10px 14px;
-    }
-
-    .base-url-row .field {
-      flex: 1 1 260px;
-    }
-
-    .file-protocol-note {
-      margin-top: 10px;
-      padding-left: 12px;
-      border-left: 2px solid var(--accent);
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    .share-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px 18px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .share-person {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      min-width: 140px;
-    }
-
-    .copied-mark {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      font-style: italic;
-    }
-
-    .share-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 16px;
-    }
-
-    .organizer-peek-block {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .peek-table {
-      margin-top: 16px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .peek-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.92rem;
-    }
-
-    .peek-giver {
-      font-family: var(--font-serif);
-    }
-
-    .peek-recipient {
-      color: var(--ink-muted);
-    }
-
-    /* Left column roster management block */
-    .roster-tools {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .roster-summary {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin: 0 0 8px;
-    }
-
-    /* ==========================================================================
-       MODE 2: PARTICIPANT REVEAL VIEW (EDITORIAL LETTERPRESS STATIONERY)
-       ========================================================================== */
-    .reveal-shell {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-
-    .preview-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--accent);
-      font-size: 0.88rem;
-      color: var(--accent);
-    }
-
-    /* Subtle double-line letterpress frame directly on the warm paper canvas */
-    .stationery-frame {
-      border: 1px solid var(--rule-strong);
-      padding: 6px;
-      background: transparent;
-    }
-
-    .stationery-inner {
-      border: 1px solid var(--rule);
-      padding: clamp(32px, 6vw, 56px) clamp(22px, 5vw, 48px);
-      text-align: center;
-    }
-
-    .stationery-ornament {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 20px;
-      color: var(--accent);
-    }
-
-    .reveal-event-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 5vw, 2.35rem);
-      font-weight: 400;
-      font-style: normal;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin: 0 0 14px;
-      color: var(--ink);
-    }
-
-    .reveal-details-line {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      margin: 0 0 28px;
-    }
-
-    .reveal-rule {
-      width: 64px;
-      height: 1px;
-      background-color: var(--rule-strong);
-      border: none;
-      margin: 0 auto 28px;
-    }
-
-    .reveal-for-line {
-      font-family: var(--font-serif);
-      font-size: clamp(1.25rem, 3.8vw, 1.5rem);
-      font-weight: 400;
-      color: var(--ink);
-      margin: 0 0 10px;
-    }
-
-    .reveal-privacy-note {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      max-width: 38ch;
-      margin: 0 auto 32px;
-    }
-
-    /* Minimalist tactile wax-seal style reveal button */
-    .wax-seal-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      background: none;
-      border: none;
-      padding: 8px 16px;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: var(--font-sans);
-    }
-
-    .wax-seal-circle {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FAF8F4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--accent-hover);
-      box-shadow: inset 0 0 0 5px rgba(246, 242, 233, 0.22);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .wax-seal-btn:hover .wax-seal-circle {
-      background-color: var(--accent-hover);
-      transform: scale(1.04);
-    }
-
-    .wax-seal-btn:active .wax-seal-circle {
-      transform: scale(0.98);
-    }
-
-    .wax-seal-label {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      color: var(--ink);
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 2px;
-    }
-
-    /* Unsealed Assignment Display */
-    .unsealed-panel {
-      animation: fadeReveal 0.42s ease-out forwards;
-    }
-
-    @keyframes fadeReveal {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .assignment-intro {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      margin: 0 0 10px;
-    }
-
-    .assignment-name {
-      font-family: var(--font-serif);
-      font-size: clamp(2.15rem, 7vw, 3.1rem);
-      font-weight: 400;
-      font-style: normal;
-      line-height: 1.12;
-      color: var(--accent);
-      margin: 0 0 28px;
-      word-break: break-word;
-    }
-
-    .stationery-notes-group {
-      text-align: left;
-      border-top: 1px solid var(--rule);
-      padding-top: 20px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .stationery-note-heading {
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      color: var(--ink);
-      margin: 0 0 4px;
-    }
-
-    .stationery-note-body {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--ink-muted);
-      white-space: pre-wrap;
-    }
-
-    .reveal-footer {
-      text-align: center;
-      margin-top: 28px;
-    }
-
-    /* ==========================================================================
-       MODAL DIALOG, TOAST & DRIFTING PAPER FLECKS CANVAS
-       ========================================================================== */
-    #flecks-canvas {
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -782,375 +93,1743 @@
       z-index: 900;
     }
 
+    /* ==========================================================================
+       MAIN 90s CENTERED TABLE-STYLE CONTAINER (~820px)
+       ========================================================================== */
+    .geocities-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+      margin: 14px auto 32px;
+      padding: 0 10px;
+    }
+
+    .main-frame {
+      background-color: var(--bg-panel);
+      border: 6px ridge var(--bg-silver);
+      box-shadow: 0 0 0 3px var(--festive-red), 0 0 0 6px var(--festive-green), 0 10px 28px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       TOP UTILITY BAR & SCROLLING MARQUEE
+       ========================================================================== */
+    .retro-topbar {
+      background: var(--bg-silver);
+      color: var(--text-black);
+      border-bottom: 3px ridge #FFFFFF;
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marquee-strip {
+      background: #000000;
+      border-top: 2px inset var(--bg-silver);
+      border-bottom: 2px inset var(--bg-silver);
+      padding: 5px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-family: var(--font-comic);
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--festive-gold);
+      text-shadow: 1px 1px 0 var(--festive-red);
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ==========================================================================
+       ANIMATED TINSEL GARLAND & BLINKING FAIRY LIGHTS
+       ========================================================================== */
+    .tinsel-bar {
+      position: relative;
+      height: 30px;
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          #B8B8B8 0px,
+          #FFFFFF 3px,
+          #FFD700 6px,
+          #8A8A8A 9px,
+          #FFF8DC 12px
+        );
+      background-size: 36px 30px;
+      animation: tinselShimmer 1.4s linear infinite;
+      border-top: 2px outset #FFFFFF;
+      border-bottom: 2px inset #666666;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    @keyframes tinselShimmer {
+      0% { background-position: 0 0; }
+      100% { background-position: 36px 0; }
+    }
+
+    .bulb {
+      width: 12px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      border: 1px solid rgba(0, 0, 0, 0.55);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #222222;
+    }
+
+    .bulb-red {
+      background: #FF1A1A;
+      box-shadow: 0 0 8px #FF1A1A, 0 0 14px #FF6666;
+      animation: blinkA 1.1s steps(2, start) infinite;
+    }
+
+    .bulb-gold {
+      background: #FFD700;
+      box-shadow: 0 0 8px #FFD700, 0 0 14px #FFF088;
+      animation: blinkB 1.1s steps(2, start) infinite;
+    }
+
+    .bulb-blue {
+      background: #00BFFF;
+      box-shadow: 0 0 8px #00BFFF, 0 0 14px #88EEFF;
+      animation: blinkA 1.35s steps(2, start) infinite;
+    }
+
+    .bulb-green {
+      background: #00FF33;
+      box-shadow: 0 0 8px #00FF33, 0 0 14px #88FF99;
+      animation: blinkB 1.35s steps(2, start) infinite;
+    }
+
+    @keyframes blinkA {
+      0%, 49% { opacity: 1; filter: brightness(1.25); }
+      50%, 100% { opacity: 0.35; filter: brightness(0.6); box-shadow: none; }
+    }
+
+    @keyframes blinkB {
+      0%, 49% { opacity: 0.35; filter: brightness(0.6); box-shadow: none; }
+      50%, 100% { opacity: 1; filter: brightness(1.25); }
+    }
+
+    /* Candy-Cane Striped <hr> Dividers */
+    .candy-hr {
+      height: 10px;
+      border: 2px inset var(--bg-silver);
+      margin: 18px 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #CC0000 0px,
+        #CC0000 10px,
+        #FFFFFF 10px,
+        #FFFFFF 20px,
+        #007700 20px,
+        #007700 26px,
+        #FFFFFF 26px,
+        #FFFFFF 36px
+      );
+    }
+
+    /* ==========================================================================
+       HEADER BANNER WITH ANIMATED CHRISTMAS TREES & ROCKING HOST CUTOUTS
+       ========================================================================== */
+    .hero-header {
+      background-color: #000033;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(0, 68, 34, 0.55) 0%, rgba(0, 0, 51, 0.96) 66%, #000033 100%);
+      padding: 16px 12px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 4px ridge var(--festive-gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header.cutout-fallback-bg {
+      background-image: none;
+      background-color: #000033;
+    }
+
+    .hero-flank {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hero-flank-left .tree-slot {
+      margin-right: -14px;
+      z-index: 1;
+    }
+
+    .hero-flank-right .tree-slot {
+      margin-left: -14px;
+      z-index: 1;
+    }
+
+    .hero-center {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+      align-self: center;
+      padding: 4px 4px 10px;
+      z-index: 3;
+    }
+
+    .hero-title {
+      font-family: var(--font-comic);
+      font-size: clamp(1.3rem, 3.8vw, 2.05rem);
+      color: var(--festive-gold);
+      text-shadow: 2px 2px 0 var(--festive-red), -1px -1px 0 #000000, 0 0 10px rgba(255, 215, 0, 0.55);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .blink-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: bold;
+      border: 2px outset #FFFFFF;
+      text-transform: uppercase;
+      animation: retroBlink 0.9s steps(2, start) infinite;
+    }
+
+    .badge-new {
+      background: #FF0000;
+      color: #FFFF00;
+    }
+
+    .badge-hohoho {
+      background: #007700;
+      color: #FFFFFF;
+      animation-delay: 0.45s;
+    }
+
+    @keyframes retroBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.15; }
+    }
+
+    /* Animated SVG Christmas Tree */
+    .tree-slot {
+      width: 64px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .xmas-tree-svg {
+      width: 62px;
+      height: 84px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Rocking Photographic Host Cutouts */
+    .cutout-frame {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 118px;
+      height: 150px;
+      flex-shrink: 0;
+    }
+
+    .hero-cutout {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      transform-origin: bottom center;
+      will-change: transform;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-cutout-left {
+      animation: cutoutRockLeft 2.1s ease-in-out infinite;
+    }
+
+    .hero-cutout-right {
+      animation: cutoutRockRight 2.1s ease-in-out infinite;
+      animation-delay: -0.75s;
+    }
+
+    .hero-cutout:hover {
+      animation: cutoutHoverWiggle 0.42s ease-in-out infinite !important;
+    }
+
+    body.rocking-paused .hero-cutout,
+    body.rocking-paused .hero-cutout:hover {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    @keyframes cutoutRockLeft {
+      0%   { transform: rotate(-9deg) translateY(0px); }
+      25%  { transform: rotate(0deg) translateY(-6px); }
+      50%  { transform: rotate(9deg) translateY(0px); }
+      75%  { transform: rotate(0deg) translateY(-5px); }
+      100% { transform: rotate(-9deg) translateY(0px); }
+    }
+
+    @keyframes cutoutRockRight {
+      0%   { transform: rotate(9deg) translateY(0px); }
+      25%  { transform: rotate(0deg) translateY(-6px); }
+      50%  { transform: rotate(-9deg) translateY(0px); }
+      75%  { transform: rotate(0deg) translateY(-5px); }
+      100% { transform: rotate(9deg) translateY(0px); }
+    }
+
+    @keyframes cutoutHoverWiggle {
+      0%, 100% { transform: rotate(-11deg) translateY(-4px) scale(1.04); }
+      50%      { transform: rotate(11deg) translateY(-8px) scale(1.06); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 8px 10px;
+        gap: 6px 10px;
+      }
+      .hero-center {
+        order: 1;
+        flex: 1 1 100%;
+        padding: 2px 4px 4px;
+      }
+      .hero-flank-left {
+        order: 2;
+      }
+      .hero-flank-right {
+        order: 3;
+      }
+      .cutout-frame {
+        width: 96px;
+        height: 122px;
+      }
+      .tree-slot {
+        width: 48px;
+      }
+      .xmas-tree-svg {
+        width: 46px;
+        height: 62px;
+      }
+    }
+
+    .tree-star {
+      transform-origin: 50px 14px;
+      animation: starPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      50% { transform: scale(1.22) rotate(12deg); filter: brightness(1.4); }
+    }
+
+    .tree-tinsel {
+      stroke-dasharray: 4 3;
+      animation: treeTinselFlow 1.2s linear infinite;
+    }
+
+    @keyframes treeTinselFlow {
+      to { stroke-dashoffset: -14; }
+    }
+
+    .orn-1 { animation: blinkA 0.95s steps(2, start) infinite; }
+    .orn-2 { animation: blinkB 1.15s steps(2, start) infinite; }
+    .orn-3 { animation: blinkA 1.35s steps(2, start) infinite; }
+
+    /* ==========================================================================
+       CLASSIC 90s BEVELED BUTTONS (Win95 Gray + Festive Red/Green)
+       ========================================================================== */
+    .btn-90s {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--text-black);
+      background: var(--bg-silver);
+      border: 3px outset #FFFFFF;
+      box-shadow: 1px 1px 0 #000000;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-90s:hover:not(:disabled) {
+      background: var(--bg-silver-light);
+    }
+
+    .btn-90s:active:not(:disabled) {
+      border-style: inset;
+      transform: translate(1px, 1px);
+    }
+
+    .btn-90s:disabled {
+      color: #666666;
+      background: #A8A8A8;
+      cursor: not-allowed;
+    }
+
+    .btn-red {
+      background: var(--festive-red);
+      color: #FFFFFF;
+      border: 3px outset #FF7777;
+      text-shadow: 1px 1px 0 #550000;
+    }
+
+    .btn-red:hover:not(:disabled) {
+      background: #DD1111;
+    }
+
+    .btn-green {
+      background: var(--festive-green);
+      color: #FFFFFF;
+      border: 3px outset #55CC55;
+      text-shadow: 1px 1px 0 #003300;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: #008000;
+    }
+
+    .btn-gold {
+      background: var(--festive-gold);
+      color: #000000;
+      border: 3px outset #FFF5B0;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #FFE44D;
+    }
+
+    .btn-big-draw {
+      font-family: var(--font-comic);
+      font-size: 16px;
+      padding: 10px 22px;
+      min-height: 44px;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      min-height: 30px;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       CONTENT BODY & RETRO TABLE-STYLE SECTIONS
+       ========================================================================== */
+    .content-area {
+      padding: 16px;
+    }
+
+    .retro-box {
+      background: #001B4D;
+      border: 4px ridge var(--bg-silver);
+      margin-bottom: 16px;
+    }
+
+    .retro-box-header {
+      background: linear-gradient(90deg, var(--festive-red) 0%, #880000 100%);
+      color: var(--festive-gold);
+      border-bottom: 3px ridge var(--bg-silver);
+      padding: 7px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .retro-box-header.header-green {
+      background: linear-gradient(90deg, var(--festive-green) 0%, #003D00 100%);
+    }
+
+    .retro-box-header.header-blue {
+      background: linear-gradient(90deg, #000080 0%, #1084D0 100%);
+      color: #FFFFFF;
+    }
+
+    .retro-box-title {
+      font-family: var(--font-comic);
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      text-shadow: 1px 1px 0 #000000;
+    }
+
+    .retro-counter-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #000000;
+      color: #00FF00;
+      border: 2px inset var(--bg-silver);
+      padding: 2px 8px;
+    }
+
+    .retro-box-body {
+      padding: 14px;
+    }
+
+    /* ==========================================================================
+       90s INSET FORM CONTROLS
+       ========================================================================== */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--festive-gold);
+    }
+
+    .field-hint {
+      font-weight: normal;
+      color: #AACCFF;
+      font-size: 11px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      background: #FFFFFF;
+      color: #000000;
+      border: 3px inset var(--bg-silver);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      border-radius: 0;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--festive-gold);
+      background: #FFFFEE;
+    }
+
+    input:disabled,
+    textarea:disabled,
+    select:disabled {
+      background: #D4D4D4;
+      color: #555555;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    .mono-input {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       PARTICIPANTS & EXCLUSIONS TABLES
+       ========================================================================== */
+    .add-row-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px;
+      background: var(--bg-panel-alt);
+      border: 3px inset var(--bg-silver);
+    }
+
+    @media (min-width: 620px) {
+      .add-row-grid {
+        grid-template-columns: 1fr 1.5fr auto;
+        align-items: end;
+      }
+    }
+
+    .excl-row-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px;
+      background: var(--bg-panel-alt);
+      border: 3px inset var(--bg-silver);
+    }
+
+    @media (min-width: 640px) {
+      .excl-row-grid {
+        grid-template-columns: 1fr 1.15fr 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .retro-list-table {
+      width: 100%;
+      border: 2px inset var(--bg-silver);
+      background: #000D2B;
+    }
+
+    .retro-list-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 9px 10px;
+      border-bottom: 1px dashed #336699;
+    }
+
+    .retro-list-row:nth-child(even) {
+      background: #001540;
+    }
+
+    .retro-list-row:last-child {
+      border-bottom: none;
+    }
+
+    .row-main {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .person-name {
+      font-family: var(--font-comic);
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--festive-gold);
+      word-break: break-word;
+    }
+
+    .person-wish {
+      font-size: 12px;
+      color: #CCEEFF;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-edit-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 580px) {
+      .inline-edit-grid {
+        grid-template-columns: 1fr 1.4fr auto;
+        align-items: center;
+      }
+    }
+
+    .empty-cell {
+      padding: 14px;
+      text-align: center;
+      color: #AACCFF;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       DRAW CONTROLS, WARNING BANNERS & BLIND DISTRIBUTION
+       ========================================================================== */
+    .retro-alert-box {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #440000;
+      border: 3px ridge var(--festive-gold);
+      color: #FFFF99;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .retro-warning-box {
+      padding: 10px 12px;
+      margin-top: 10px;
+      background: #4D3800;
+      border: 3px ridge var(--festive-gold);
+      color: #FFF8DC;
+      font-size: 12px;
+    }
+
+    .draw-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .draw-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-cyan);
+    }
+
+    .base-url-panel {
+      padding: 10px;
+      background: #000D2B;
+      border: 2px inset var(--bg-silver);
+      margin-bottom: 14px;
+    }
+
+    .base-url-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .base-url-flex .field-group {
+      flex: 1 1 260px;
+    }
+
+    .copied-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      background: var(--festive-green);
+      color: #FFFFFF;
+      border: 1px outset #88FF88;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .peek-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px dashed #5577AA;
+    }
+
+    .peek-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 10px;
+      border-bottom: 1px dotted #446688;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .peek-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       MODE 2: PARTICIPANT REVEAL VIEW (90s HOLIDAY CARD)
+       ========================================================================== */
+    .preview-banner {
+      background: #FFFF00;
+      color: #000000;
+      border-bottom: 3px ridge var(--festive-red);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .reveal-stage {
+      padding: 20px 14px 26px;
+      text-align: center;
+      background: radial-gradient(circle at center, #002B18 0%, #001036 75%);
+    }
+
+    .reveal-meta-bar {
+      display: inline-block;
+      background: #000000;
+      border: 2px inset var(--bg-silver);
+      color: var(--text-cyan);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+    }
+
+    .reveal-greeting {
+      font-family: var(--font-comic);
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0 var(--festive-red);
+      margin: 0 0 8px;
+    }
+
+    .reveal-sub {
+      color: var(--text-cream);
+      max-width: 48ch;
+      margin: 0 auto 22px;
+      font-size: 13px;
+    }
+
+    /* Wobbling / Glowing Retro Gift Box Button */
+    .gift-unwrap-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      background: linear-gradient(180deg, #CC0000 0%, #880000 100%);
+      border: 5px outset var(--festive-gold);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+      color: #FFFFFF;
+      cursor: pointer;
+      animation: giftWobble 1.6s ease-in-out infinite;
+    }
+
+    .gift-unwrap-btn:hover {
+      background: linear-gradient(180deg, #E60000 0%, #990000 100%);
+      box-shadow: 0 0 26px rgba(255, 215, 0, 0.85);
+    }
+
+    .gift-unwrap-btn:active {
+      border-style: inset;
+      animation: none;
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-2.5deg) scale(1.03); }
+      40% { transform: rotate(2.5deg) scale(1.03); }
+      60% { transform: rotate(-1.5deg) scale(1.01); }
+      80% { transform: rotate(1.5deg) scale(1.01); }
+    }
+
+    .gift-cta-text {
+      font-family: var(--font-comic);
+      font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+      font-weight: bold;
+      color: var(--festive-gold);
+      text-shadow: 1px 1px 0 #000000;
+    }
+
+    /* Unwrapped Recipient Display */
+    .unwrapped-box {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      background: #000D2B;
+      border: 5px ridge var(--festive-gold);
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.35);
+      animation: popIn 0.35s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .recipient-banner {
+      font-family: var(--font-comic);
+      font-size: clamp(1.9rem, 7vw, 3rem);
+      font-weight: bold;
+      color: var(--festive-gold);
+      text-shadow: 3px 3px 0 var(--festive-red), -1px -1px 0 #000000;
+      margin: 6px 0 18px;
+      word-break: break-word;
+    }
+
+    .reveal-note-card {
+      text-align: left;
+      background: #001B4D;
+      border: 2px inset var(--bg-silver);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .reveal-note-label {
+      font-family: var(--font-comic);
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--festive-gold);
+      margin: 0 0 4px;
+    }
+
+    .reveal-note-text {
+      margin: 0;
+      font-size: 13px;
+      color: #FFFFFF;
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       CLASSIC 90s FOOTER: HIT COUNTER & 88x31 RETRO PIXEL BADGES
+       ========================================================================== */
+    .retro-footer {
+      background: #000A24;
+      border-top: 4px ridge var(--bg-silver);
+      padding: 16px 12px 18px;
+      text-align: center;
+    }
+
+    .hit-counter-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .hit-counter-label {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--text-cream);
+    }
+
+    .odometer {
+      display: inline-flex;
+      background: #000000;
+      border: 3px inset var(--bg-silver);
+      padding: 3px 6px;
+      gap: 2px;
+    }
+
+    .odometer-digit {
+      display: inline-block;
+      width: 18px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      background: #081A08;
+      border: 1px solid #1C4A1C;
+      color: #00FF33;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: bold;
+      text-shadow: 0 0 6px #00FF33;
+    }
+
+    .badges-88x31 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pixel-badge {
+      width: 88px;
+      height: 31px;
+      border: 2px outset #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 1.1;
+      text-align: center;
+      user-select: none;
+    }
+
+    .pb-notepad { background: #000080; color: #FFFF00; }
+    .pb-800 { background: #C0C0C0; color: #000000; }
+    .pb-y2k { background: #006600; color: #FFFFFF; }
+    .pb-privacy { background: #880000; color: #FFD700; }
+
+    .footer-copy {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: #99BBDD;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       WINDOWS 95 MODALS & TOAST NOTIFICATIONS
+       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(26, 36, 30, 0.52);
+      background: rgba(0, 0, 24, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 1000;
     }
 
-    .modal-dialog {
+    .win95-dialog {
       width: 100%;
-      max-width: 440px;
-      background-color: var(--paper);
-      border: 1px solid var(--ink);
-      padding: 28px;
+      max-width: 430px;
+      background: var(--bg-silver);
+      color: var(--text-black);
+      border: 3px outset #FFFFFF;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.75);
+      font-family: var(--font-ui);
+      font-size: 13px;
     }
 
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 1.3rem;
-      font-weight: 400;
-      margin: 0 0 10px;
-      color: var(--ink);
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #1084D0 100%);
+      color: #FFFFFF;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #808080;
     }
 
-    .modal-body {
-      margin: 0 0 24px;
-      font-size: 0.93rem;
-      color: var(--ink-muted);
+    .win95-body {
+      padding: 14px;
+      color: var(--text-black);
+      line-height: 1.45;
     }
 
-    .modal-actions {
+    .win95-actions {
+      padding: 0 14px 14px;
       display: flex;
       justify-content: flex-end;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* Customize Cutouts Modal */
+    .win95-dialog-wide {
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .cutout-editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 500px) {
+      .cutout-editor-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cutout-editor-card {
+      background: #DFDFDF;
+      border: 2px inset #FFFFFF;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .cutout-preview-box {
+      height: 112px;
+      background-color: #000033;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 25px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 70px 60px, #FFD700 70%, transparent 100%);
+      background-size: 90px 90px;
+      border: 2px inset #808080;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 6px 0 8px;
+      padding: 4px;
+    }
+
+    .cutout-preview-box img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .cutout-status-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #222222;
+      margin: 0 0 8px;
+      min-height: 14px;
+    }
+
+    .self-host-note {
+      background: #FFFFCC;
+      border: 2px inset #808080;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #000000;
+      margin-top: 10px;
+    }
+
+    .self-host-note code {
+      background: #E8E8B0;
+      padding: 0 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
     }
 
     .toast-region {
       position: fixed;
-      bottom: 22px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 1100;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: calc(100% - 32px);
-      max-width: 400px;
+      width: calc(100% - 28px);
+      max-width: 420px;
       pointer-events: none;
     }
 
     .toast-item {
-      background-color: var(--ink);
-      color: var(--paper);
-      padding: 11px 16px;
-      font-size: 0.88rem;
+      background: #FFFFCC;
+      color: #000000;
+      border: 3px outset var(--festive-gold);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.75);
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: bold;
       text-align: center;
-      border-radius: 2px;
-      animation: fadeReveal 0.2s ease-out;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .unsealed-panel,
-      .toast-item {
+      .marquee-track,
+      .tinsel-bar,
+      .bulb,
+      .blink-badge,
+      .tree-star,
+      .tree-tinsel,
+      .orn-1, .orn-2, .orn-3,
+      .gift-unwrap-btn,
+      .hero-cutout,
+      .hero-cutout:hover,
+      body::before {
         animation: none !important;
-      }
-      .wax-seal-circle {
-        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Tasteful drifting gold & crimson paper flecks canvas -->
-  <canvas id="flecks-canvas" class="hidden" aria-hidden="true"></canvas>
+  <!-- Full-Screen Falling Snow & Unwrap Celebration Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- ========================================================================
-       MODE 1: ORGANIZER SETUP VIEW
-       ======================================================================== -->
-  <div id="organizer-view" class="page-shell">
-    <header class="masthead">
-      <h1 class="masthead-title">Secret Santa</h1>
-      <nav class="masthead-actions" aria-label="Roster actions">
-        <button type="button" class="btn-text" id="btn-load-sample">Load sample family</button>
-        <button type="button" class="btn-text" id="btn-import-json">Import JSON</button>
-        <button type="button" class="btn-text" id="btn-export-json">Export JSON</button>
-        <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
-      </nav>
-    </header>
-
-    <main class="editorial-grid">
-      <!-- LEFT COLUMN (~340px): Event Details & Roster Management -->
-      <div class="col-left">
-        <section class="editorial-section" aria-labelledby="heading-event">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-event">Event details</h2>
-          </div>
-
-          <div class="field-stack">
-            <div class="field">
-              <label for="event-title">Event name</label>
-              <input type="text" id="event-title" value="Family Secret Santa" placeholder="Family Secret Santa" maxlength="80" />
-            </div>
-
-            <div class="field">
-              <label for="event-budget">Gift budget <span class="field-note">(optional)</span></label>
-              <input type="text" id="event-budget" value="$50" placeholder="$50" maxlength="40" />
-            </div>
-
-            <div class="field">
-              <label for="event-date">Exchange date <span class="field-note">(optional)</span></label>
-              <input type="text" id="event-date" value="December 25" placeholder="December 25 at Grandma's" maxlength="80" />
-            </div>
-
-            <div class="field">
-              <label for="event-notes">Host notes <span class="field-note">(optional)</span></label>
-              <textarea id="event-notes" placeholder="Wrapping notes, handmade gift ideas, or timing details." maxlength="280"></textarea>
-            </div>
-          </div>
-        </section>
-
-        <section class="editorial-section" aria-labelledby="heading-roster">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-roster">Roster &amp; privacy</h2>
-          </div>
-          <p class="roster-summary" id="roster-summary">
-            Every secret link stores its own encrypted assignment in the page address. Nothing is sent to a server or stored online.
-          </p>
-          <div class="roster-tools">
-            <button type="button" class="btn-text" id="btn-export-json-side">Save roster as JSON</button>
-            <button type="button" class="btn-text" id="btn-import-json-side">Restore roster from JSON</button>
-            <button type="button" class="btn-text btn-text-muted btn-text-danger" id="btn-clear-all">Clear everything</button>
-          </div>
-        </section>
+  <div class="geocities-wrapper">
+    <div class="main-frame">
+      <!-- TOP WINDOWS 95 UTILITY BAR -->
+      <div class="retro-topbar">
+        <div class="topbar-left" id="organizer-quick-actions">
+          <button type="button" class="btn-90s btn-sm btn-gold" id="btn-load-sample">Load Sample Family</button>
+          <button type="button" class="btn-90s btn-sm" id="btn-customize-cutouts">Customize Cutouts</button>
+          <button type="button" class="btn-90s btn-sm" id="btn-export-json">Export JSON</button>
+          <button type="button" class="btn-90s btn-sm" id="btn-import-json">Import JSON</button>
+          <button type="button" class="btn-90s btn-sm btn-red" id="btn-clear-all">Clear All</button>
+          <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-90s btn-sm" id="btn-toggle-rocking">[Rocking: ON]</button>
+          <button type="button" class="btn-90s btn-sm" id="btn-toggle-snow">[Snow: ON]</button>
+        </div>
       </div>
 
-      <!-- RIGHT COLUMN (Fluid): Participants, Exclusions, Draw & Blind Links -->
-      <div class="col-right">
-        <!-- PARTICIPANTS -->
-        <section class="editorial-section" aria-labelledby="heading-participants">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-participants">Participants</h2>
-            <span class="section-meta" id="participant-count">0 people</span>
-          </div>
+      <!-- SCROLLING 90s MARQUEE -->
+      <div class="marquee-strip" aria-label="Holiday announcement">
+        <div class="marquee-track">
+          *** MERRY CHRISTMAS! WELCOME TO THE OFFICIAL FAMILY SECRET SANTA EXCHANGE! *** ZERO SERVERS! 100% ENCRYPTED SECRET LINKS! *** HAPPY HOLIDAYS FROM OUR FAMILY TO YOURS! ***
+        </div>
+      </div>
 
-          <form id="add-participant-form" class="add-participant-grid" autocomplete="off">
-            <div class="field">
-              <label for="new-person-name">Name</label>
-              <input type="text" id="new-person-name" placeholder="Clara" maxlength="50" required />
+      <!-- TOP ANIMATED TINSEL & BLINKING FAIRY LIGHTS -->
+      <div class="tinsel-bar" aria-hidden="true">
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-gold"></span>
+      </div>
+
+      <!-- ====================================================================
+           MODE 1: ORGANIZER SETUP VIEW
+           ==================================================================== -->
+      <div id="organizer-view">
+        <header class="hero-header" id="organizer-hero-header">
+          <div class="hero-flank hero-flank-left">
+            <div class="tree-slot" data-tree-slot="1" aria-hidden="true"></div>
+            <div class="cutout-frame">
+              <img class="hero-cutout hero-cutout-left" data-cutout-side="left" alt="Holiday host holding a bow saw" />
             </div>
-            <div class="field">
-              <label for="new-person-wishlist">Wishlist or notes <span class="field-note">(optional)</span></label>
-              <input type="text" id="new-person-wishlist" placeholder="Loose-leaf tea, linen apron, mysteries" maxlength="180" />
+          </div>
+          <div class="hero-center">
+            <h1 class="hero-title">~*~ Secret Santa '98 ~*~</h1>
+            <p class="hero-subtitle">The Self-Hosted Family Name Drawing Headquarters</p>
+            <div class="badge-row">
+              <span class="blink-badge badge-new">NEW!</span>
+              <span class="blink-badge badge-hohoho">HO HO HO!</span>
             </div>
-            <button type="submit" class="btn btn-ink" id="btn-add-participant">Add</button>
-          </form>
-
-          <div id="participant-list" class="hairline-list"></div>
-        </section>
-
-        <!-- EXCLUSIONS -->
-        <section class="editorial-section" aria-labelledby="heading-exclusions">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-exclusions">Exclusions</h2>
-            <span class="section-meta" id="exclusion-count">0 rules</span>
           </div>
-          <p class="section-lead">
-            Prevent spouses, partners, or last year's pairings from drawing each other.
-          </p>
-
-          <div class="exclusion-grid">
-            <div class="field">
-              <label for="excl-person-a">First person</label>
-              <select id="excl-person-a"></select>
+          <div class="hero-flank hero-flank-right">
+            <div class="cutout-frame">
+              <img class="hero-cutout hero-cutout-right" data-cutout-side="right" alt="Holiday host in beige cap and mustard scarf" />
             </div>
-            <div class="field">
-              <label for="excl-type">Rule</label>
-              <select id="excl-type">
-                <option value="mutual">cannot draw each other</option>
-                <option value="oneway">cannot draw</option>
-              </select>
+            <div class="tree-slot" data-tree-slot="2" aria-hidden="true"></div>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <!-- 1. EVENT DETAILS -->
+          <section class="retro-box" aria-labelledby="sec-event-title">
+            <div class="retro-box-header">
+              <h2 class="retro-box-title" id="sec-event-title">1. Event Details</h2>
+              <span class="retro-counter-pill">HOST SETUP</span>
             </div>
-            <div class="field">
-              <label for="excl-person-b">Second person</label>
-              <select id="excl-person-b"></select>
-            </div>
-            <button type="button" class="btn btn-subtle" id="btn-add-exclusion">Add rule</button>
-          </div>
-
-          <div id="exclusion-list" class="hairline-list"></div>
-        </section>
-
-        <!-- DRAW & LOCK CONTROLS -->
-        <section class="editorial-section" aria-labelledby="heading-draw">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-draw">Draw names</h2>
-          </div>
-
-          <div id="draw-error-box" class="notice-inline hidden" role="alert"></div>
-
-          <div class="draw-controls">
-            <button type="button" class="btn btn-primary" id="btn-draw-names">Draw names</button>
-            <button type="button" class="btn btn-subtle hidden" id="btn-toggle-lock">Lock draw</button>
-          </div>
-
-          <p class="lock-note" id="draw-status-note">
-            Pairings stay hidden so you can take part in the exchange too.
-          </p>
-        </section>
-
-        <!-- BLIND LINK DISTRIBUTION -->
-        <section class="editorial-section hidden" id="distribution-panel" aria-labelledby="heading-links">
-          <div class="section-header">
-            <h2 class="section-heading" id="heading-links">Secret links</h2>
-            <span class="section-meta" id="sent-progress-meta">0 of 0 copied</span>
-          </div>
-
-          <p class="section-lead">
-            Send each person their private link or ready-to-text message below. No assignments are shown here.
-          </p>
-
-          <div class="base-url-block">
-            <div class="base-url-row">
-              <div class="field">
-                <label for="base-url-input">Base URL</label>
-                <input type="url" id="base-url-input" class="mono-input" placeholder="https://example.com/secret-santa.html" />
+            <div class="retro-box-body">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="event-title">Event Name</label>
+                  <input type="text" id="event-title" value="Family Secret Santa" placeholder="Family Secret Santa" maxlength="80" />
+                </div>
+                <div class="field-group">
+                  <label for="event-date">Exchange Date <span class="field-hint">(optional)</span></label>
+                  <input type="text" id="event-date" value="December 25" placeholder="December 25 at Grandma's" maxlength="80" />
+                </div>
+                <div class="field-group">
+                  <label for="event-budget">Gift Budget <span class="field-hint">(optional)</span></label>
+                  <input type="text" id="event-budget" value="$50" placeholder="$50" maxlength="40" />
+                </div>
+                <div class="field-group">
+                  <label for="event-notes">Holiday Notes <span class="field-hint">(optional)</span></label>
+                  <textarea id="event-notes" placeholder="Wrapping hints, handmade ideas, or dinner time!" maxlength="280"></textarea>
+                </div>
               </div>
-              <button type="button" class="btn-text btn-text-muted" id="btn-reset-base-url">Reset to current address</button>
             </div>
-            <div id="file-protocol-warning" class="file-protocol-note hidden">
-              This page is opened from your local computer (<code>file://</code>). Before copying links for family, host this file online (for example on GitHub Pages or Netlify) and paste that web address into Base URL above.
+          </section>
+
+          <hr class="candy-hr" />
+
+          <!-- 2. PARTICIPANTS MANAGER -->
+          <section class="retro-box" aria-labelledby="sec-participants-title">
+            <div class="retro-box-header header-green">
+              <h2 class="retro-box-title" id="sec-participants-title">2. Family &amp; Participants</h2>
+              <span class="retro-counter-pill" id="participant-count">0 PEOPLE</span>
             </div>
-          </div>
+            <div class="retro-box-body">
+              <form id="add-participant-form" class="add-row-grid" autocomplete="off">
+                <div class="field-group">
+                  <label for="new-person-name">Name</label>
+                  <input type="text" id="new-person-name" placeholder="e.g., Aunt Clara" maxlength="50" required />
+                </div>
+                <div class="field-group">
+                  <label for="new-person-wishlist">Wishlist / Hints <span class="field-hint">(optional)</span></label>
+                  <input type="text" id="new-person-wishlist" placeholder="e.g., Cozy socks, mystery novels, dark chocolate" maxlength="180" />
+                </div>
+                <button type="submit" class="btn-90s btn-green" id="btn-add-participant">+ Add Person</button>
+              </form>
 
-          <div id="share-list" class="hairline-list"></div>
+              <div id="participant-list" class="retro-list-table"></div>
+            </div>
+          </section>
 
-          <!-- UNOBTRUSIVE EMERGENCY ORGANIZER PEEK -->
-          <div class="organizer-peek-block">
-            <button type="button" class="btn-text btn-text-muted" id="btn-organizer-peek">Organizer peek</button>
-            <div id="peek-container" class="hidden">
-              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:12px;">
-                <span style="font-size:0.86rem; color:var(--error-ink);">Master pairings</span>
-                <button type="button" class="btn-text btn-text-muted" id="btn-hide-peek">Hide pairings</button>
+          <hr class="candy-hr" />
+
+          <!-- 3. EXCLUSIONS MANAGER -->
+          <section class="retro-box" aria-labelledby="sec-exclusions-title">
+            <div class="retro-box-header header-blue">
+              <h2 class="retro-box-title" id="sec-exclusions-title">3. Exclusion Rules (Optional)</h2>
+              <span class="retro-counter-pill" id="exclusion-count">0 RULES</span>
+            </div>
+            <div class="retro-box-body">
+              <p style="margin: 0 0 10px; font-size: 13px; color: #CCEEFF;">
+                Keep spouses, partners, or last year's matches from drawing each other!
+              </p>
+
+              <div class="excl-row-grid">
+                <div class="field-group">
+                  <label for="excl-person-a">Person A</label>
+                  <select id="excl-person-a"></select>
+                </div>
+                <div class="field-group">
+                  <label for="excl-type">Rule Type</label>
+                  <select id="excl-type">
+                    <option value="mutual">cannot draw each other</option>
+                    <option value="oneway">cannot draw</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="excl-person-b">Person B</label>
+                  <select id="excl-person-b"></select>
+                </div>
+                <button type="button" class="btn-90s" id="btn-add-exclusion">+ Add Rule</button>
               </div>
-              <div id="peek-table" class="peek-table"></div>
+
+              <div id="exclusion-list" class="retro-list-table"></div>
+            </div>
+          </section>
+
+          <hr class="candy-hr" />
+
+          <!-- 4. DRAW & LOCK CONTROLS -->
+          <section class="retro-box" aria-labelledby="sec-draw-title">
+            <div class="retro-box-header">
+              <h2 class="retro-box-title" id="sec-draw-title">4. Draw Secret Santa Names!</h2>
+              <span class="retro-counter-pill" id="lock-status-pill">UNLOCKED</span>
+            </div>
+            <div class="retro-box-body">
+              <div id="draw-error-box" class="retro-alert-box hidden" role="alert"></div>
+
+              <div class="draw-bar">
+                <button type="button" class="btn-90s btn-red btn-big-draw" id="btn-draw-names">
+                  *** DRAW NAMES! ***
+                </button>
+                <button type="button" class="btn-90s btn-gold hidden" id="btn-toggle-lock">
+                  Lock Draw
+                </button>
+              </div>
+
+              <p class="draw-note" id="draw-status-note">
+                Matches stay 100% hidden so you can play too! Every secret link stores its encrypted match right in the URL hash.
+              </p>
+            </div>
+          </section>
+
+          <!-- 5. BLIND LINK DISTRIBUTION -->
+          <section class="retro-box hidden" id="distribution-panel" aria-labelledby="sec-links-title">
+            <div class="retro-box-header header-green">
+              <h2 class="retro-box-title" id="sec-links-title">5. Blind Secret Links</h2>
+              <span class="retro-counter-pill" id="sent-progress-meta">0 OF 0 COPIED</span>
+            </div>
+            <div class="retro-box-body">
+              <p style="margin: 0 0 12px; font-size: 13px; color: #FFF8DC;">
+                Send each family member their unique link or ready-to-text message below. No spoilers are shown here!
+              </p>
+
+              <div class="base-url-panel">
+                <div class="base-url-flex">
+                  <div class="field-group">
+                    <label for="base-url-input">Hosted Base URL</label>
+                    <input type="url" id="base-url-input" class="mono-input" placeholder="https://your-site.com/secret-santa.html" />
+                  </div>
+                  <button type="button" class="btn-90s btn-sm" id="btn-reset-base-url">Reset URL</button>
+                </div>
+                <div id="file-protocol-warning" class="retro-warning-box hidden">
+                  <strong>Heads up!</strong> You opened this page from your local hard drive (<code>file://</code>). Links starting with <code>file://</code> will not open on your family's phones or computers. Upload this single HTML file to GitHub Pages, Netlify Drop, or your own web server, then paste your live web address into <strong>Hosted Base URL</strong> above!
+                </div>
+              </div>
+
+              <div id="share-list" class="retro-list-table"></div>
+
+              <!-- Emergency Organizer Peek -->
+              <div class="peek-section">
+                <button type="button" class="btn-90s btn-sm" id="btn-organizer-peek">
+                  Emergency Organizer Peek (Spoilers!)
+                </button>
+                <div id="peek-container" class="hidden" style="margin-top: 12px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+                    <strong style="color:#FFFF00; font-family:var(--font-mono);">MASTER PAIRINGS LIST:</strong>
+                    <button type="button" class="btn-90s btn-sm btn-red" id="btn-hide-peek">Hide Pairings</button>
+                  </div>
+                  <div id="peek-table" class="retro-list-table"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ====================================================================
+           MODE 2: PARTICIPANT REVEAL VIEW (#s=...)
+           ==================================================================== -->
+      <div id="reveal-view" class="hidden">
+        <div id="preview-strip" class="preview-banner hidden">
+          <span id="preview-strip-text">TEST REVEAL PREVIEW MODE</span>
+          <button type="button" class="btn-90s btn-sm" id="btn-exit-preview">&laquo; Back to Organizer</button>
+        </div>
+
+        <header class="hero-header" id="reveal-hero-header">
+          <div class="hero-flank hero-flank-left">
+            <div class="tree-slot" data-tree-slot="3" aria-hidden="true"></div>
+            <div class="cutout-frame">
+              <img class="hero-cutout hero-cutout-left" data-cutout-side="left" alt="Holiday host holding a bow saw" />
             </div>
           </div>
-        </section>
-      </div>
-    </main>
-  </div>
-
-  <!-- ========================================================================
-       MODE 2: PARTICIPANT REVEAL VIEW (EDITORIAL LETTERPRESS STATIONERY)
-       ======================================================================== -->
-  <div id="reveal-view" class="reveal-shell hidden">
-    <!-- Only visible when host clicks "Preview" from Organizer view -->
-    <div id="preview-strip" class="preview-strip hidden">
-      <span id="preview-strip-text">Previewing secret link</span>
-      <button type="button" class="btn-text" id="btn-exit-preview">Back to organizer</button>
-    </div>
-
-    <article class="stationery-frame" id="reveal-card-valid">
-      <div class="stationery-inner">
-        <!-- Minimal crisp 1px SVG winter star ornament -->
-        <div class="stationery-ornament" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <line x1="12" y1="2" x2="12" y2="22" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" />
-            <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" />
-          </svg>
-        </div>
-
-        <h1 class="reveal-event-title" id="rev-event-title">Family Secret Santa</h1>
-        <p class="reveal-details-line hidden" id="rev-details-line"></p>
-        <hr class="reveal-rule" />
-
-        <!-- SEALED STATE -->
-        <div id="reveal-sealed-state">
-          <h2 class="reveal-for-line" id="rev-for-line">For Friend</h2>
-          <p class="reveal-privacy-note">
-            Make sure no one is looking at your screen before opening your assignment.
-          </p>
-
-          <button type="button" class="wax-seal-btn" id="btn-open-assignment">
-            <span class="wax-seal-circle" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="3" y="8" width="18" height="12" />
-                <line x1="12" y1="8" x2="12" y2="20" />
-                <path d="M12 8C12 5.5 10 4 8.2 4C6.8 4 6 5 6 6.2C6 7.4 7.2 8 9 8H12Z" />
-                <path d="M12 8C12 5.5 14 4 15.8 4C17.2 4 18 5 18 6.2C18 7.4 16.8 8 15 8H12Z" />
-              </svg>
-            </span>
-            <span class="wax-seal-label">Open your assignment</span>
-          </button>
-        </div>
-
-        <!-- UNSEALED STATE -->
-        <div id="reveal-open-state" class="unsealed-panel hidden">
-          <p class="assignment-intro">You are giving a gift to</p>
-          <div class="assignment-name" id="rev-recipient-name">Recipient</div>
-
-          <div class="stationery-notes-group">
-            <div>
-              <h3 class="stationery-note-heading">Wishlist &amp; gift notes</h3>
-              <p class="stationery-note-body" id="rev-wishlist-text"></p>
+          <div class="hero-center">
+            <h1 class="hero-title" id="rev-event-title">Family Secret Santa</h1>
+            <div class="badge-row">
+              <span class="blink-badge badge-hohoho">SECRET MATCH!</span>
             </div>
-            <div id="rev-host-notes-wrap" class="hidden">
-              <h3 class="stationery-note-heading">Event notes</h3>
-              <p class="stationery-note-body" id="rev-host-notes-text"></p>
+          </div>
+          <div class="hero-flank hero-flank-right">
+            <div class="cutout-frame">
+              <img class="hero-cutout hero-cutout-right" data-cutout-side="right" alt="Holiday host in beige cap and mustard scarf" />
+            </div>
+            <div class="tree-slot" data-tree-slot="4" aria-hidden="true"></div>
+          </div>
+        </header>
+
+        <main class="reveal-stage">
+          <!-- VALID TOKEN CARD -->
+          <div id="reveal-card-valid">
+            <div class="reveal-meta-bar hidden" id="rev-details-line"></div>
+
+            <!-- SEALED STATE -->
+            <div id="reveal-sealed-state">
+              <h2 class="reveal-greeting" id="rev-for-line">Merry Christmas, Friend!</h2>
+              <p class="reveal-sub">
+                Make sure nobody is peeking over your shoulder before you unwrap your Secret Santa assignment!
+              </p>
+
+              <button type="button" class="gift-unwrap-btn" id="btn-open-assignment">
+                <!-- Retro Pixel-Style Gift Box SVG -->
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="8" y="24" width="48" height="34" fill="#FFD700" stroke="#000000" stroke-width="3" />
+                  <rect x="5" y="16" width="54" height="10" fill="#FF2222" stroke="#000000" stroke-width="3" />
+                  <rect x="27" y="16" width="10" height="42" fill="#008800" stroke="#000000" stroke-width="2" />
+                  <rect x="8" y="37" width="48" height="8" fill="#008800" stroke="#000000" stroke-width="2" />
+                  <ellipse cx="24" cy="12" rx="9" ry="6" fill="#00AA00" stroke="#000000" stroke-width="2" />
+                  <ellipse cx="40" cy="12" rx="9" ry="6" fill="#00AA00" stroke="#000000" stroke-width="2" />
+                  <circle cx="32" cy="14" r="5" fill="#FFD700" stroke="#000000" stroke-width="2" />
+                </svg>
+                <span class="gift-cta-text">CLICK TO UNWRAP YOUR SECRET SANTA!</span>
+              </button>
+            </div>
+
+            <!-- UNWRAPPED STATE -->
+            <div id="reveal-open-state" class="unwrapped-box hidden">
+              <p style="margin:0; font-family:var(--font-serif); font-size:15px; color:#CCEEFF;">
+                HO HO HO! You are buying a gift for:
+              </p>
+              <div class="recipient-banner" id="rev-recipient-name">Recipient</div>
+
+              <div class="reveal-note-card">
+                <h3 class="reveal-note-label">Wishlist &amp; Gift Hints:</h3>
+                <p class="reveal-note-text" id="rev-wishlist-text"></p>
+              </div>
+
+              <div class="reveal-note-card hidden" id="rev-host-notes-wrap">
+                <h3 class="reveal-note-label">Notes from the Host:</h3>
+                <p class="reveal-note-text" id="rev-host-notes-text"></p>
+              </div>
+
+              <div style="margin-top: 16px;">
+                <button type="button" class="btn-90s btn-red" id="btn-hide-assignment">Hide Match (Privacy)</button>
+              </div>
             </div>
           </div>
 
-          <button type="button" class="btn btn-subtle" id="btn-hide-assignment">Hide assignment</button>
-        </div>
-      </div>
-    </article>
+          <!-- BROKEN LINK CARD -->
+          <div id="reveal-card-error" class="unwrapped-box hidden">
+            <h2 class="reveal-greeting" style="color:#FF6666;">Uh-oh! Broken Secret Link</h2>
+            <p class="reveal-sub">
+              The encrypted code in this web address looks incomplete or cut off. Ask your organizer to send your full Secret Santa link again!
+            </p>
+            <button type="button" class="btn-90s btn-gold" id="btn-error-go-setup">Go to Organizer Setup</button>
+          </div>
 
-    <!-- BROKEN LINK FALLBACK -->
-    <article class="stationery-frame hidden" id="reveal-card-error">
-      <div class="stationery-inner">
-        <h1 class="reveal-event-title">This link could not be opened</h1>
-        <p class="reveal-privacy-note">
-          The secret code in this web address appears incomplete or damaged. Ask your organizer to send your full link again.
+          <hr class="candy-hr" style="max-width: 560px; margin: 22px auto 14px;" />
+
+          <div id="reveal-footer">
+            <button type="button" class="btn-90s btn-sm" id="btn-create-own">
+              Create Your Own Secret Santa Exchange!
+            </button>
+          </div>
+        </main>
+      </div>
+
+      <!-- BOTTOM ANIMATED TINSEL & BLINKING FAIRY LIGHTS -->
+      <div class="tinsel-bar" aria-hidden="true">
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-blue"></span>
+        <span class="bulb bulb-gold"></span>
+        <span class="bulb bulb-red"></span>
+        <span class="bulb bulb-green"></span>
+        <span class="bulb bulb-blue"></span>
+      </div>
+
+      <!-- CLASSIC 90s FOOTER WITH VISITOR HIT COUNTER & 88x31 BADGES -->
+      <footer class="retro-footer">
+        <div class="hit-counter-wrap">
+          <span class="hit-counter-label">You are festive visitor number:</span>
+          <div class="odometer" id="visitor-odometer" aria-label="Visitor hit counter"></div>
+        </div>
+
+        <div class="badges-88x31" aria-label="Retro web badges">
+          <div class="pixel-badge pb-notepad">MADE WITH<br />NOTEPAD</div>
+          <div class="pixel-badge pb-800">BEST VIEWED<br />IN 800x600</div>
+          <div class="pixel-badge pb-y2k">Y2K<br />COMPLIANT!</div>
+          <div class="pixel-badge pb-privacy">100% ZERO<br />BACKEND</div>
+        </div>
+
+        <p class="footer-copy">
+          &copy; 1998 Family Secret Santa WebRing &bull; Self-Hostable Single HTML File &bull; Happy Holidays!
         </p>
-        <button type="button" class="btn btn-ink" id="btn-error-go-setup">Open organizer setup</button>
-      </div>
-    </article>
-
-    <footer class="reveal-footer" id="reveal-footer">
-      <button type="button" class="btn-text btn-text-muted" id="btn-create-own">Create your own exchange</button>
-    </footer>
+      </footer>
+    </div>
   </div>
 
-  <!-- ========================================================================
-       CUSTOM CONFIRMATION MODAL (No native alert() or confirm())
-       ======================================================================== -->
+  <!-- WINDOWS 95 STYLE CONFIRMATION MODAL (No native alert() or confirm()) -->
   <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <h3 class="modal-title" id="modal-title">Confirm</h3>
-      <p class="modal-body" id="modal-body"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-subtle" id="modal-cancel">Cancel</button>
-        <button type="button" class="btn btn-primary" id="modal-confirm">Continue</button>
+    <div class="win95-dialog">
+      <div class="win95-titlebar">
+        <span id="modal-title">Confirm Action</span>
+        <span>[X]</span>
+      </div>
+      <div class="win95-body" id="modal-body"></div>
+      <div class="win95-actions">
+        <button type="button" class="btn-90s" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn-90s btn-red" id="modal-confirm">OK</button>
       </div>
     </div>
   </div>
 
-  <!-- Quiet Toast Notifications -->
+  <!-- WINDOWS 95 STYLE CUSTOMIZE CUTOUTS MODAL -->
+  <div id="cutouts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cutouts-modal-title">
+    <div class="win95-dialog win95-dialog-wide">
+      <div class="win95-titlebar">
+        <span id="cutouts-modal-title">Customize Rocking Hero Cutouts</span>
+        <button type="button" class="btn-90s btn-sm" id="btn-close-cutouts-x" style="min-height:20px; padding:0 6px;">X</button>
+      </div>
+      <div class="win95-body">
+        <p style="margin:0 0 10px;">
+          Upload your own transparent PNGs or solid <code>#000033</code> sticker cutouts. Custom uploads are saved in your browser's <code>localStorage</code>.
+        </p>
+
+        <div class="cutout-editor-grid">
+          <div class="cutout-editor-card">
+            <strong>Left Host Cutout</strong>
+            <div class="cutout-preview-box">
+              <img id="preview-cutout-left" alt="Left cutout preview" />
+            </div>
+            <p class="cutout-status-note" id="status-cutout-left">Loading...</p>
+            <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn-90s btn-sm btn-green" id="btn-upload-left">Upload Image</button>
+              <button type="button" class="btn-90s btn-sm" id="btn-reset-left">Reset Default</button>
+            </div>
+            <input type="file" id="input-upload-left" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="cutout-editor-card">
+            <strong>Right Host Cutout</strong>
+            <div class="cutout-preview-box">
+              <img id="preview-cutout-right" alt="Right cutout preview" />
+            </div>
+            <p class="cutout-status-note" id="status-cutout-right">Loading...</p>
+            <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn-90s btn-sm btn-green" id="btn-upload-right">Upload Image</button>
+              <button type="button" class="btn-90s btn-sm" id="btn-reset-right">Reset Default</button>
+            </div>
+            <input type="file" id="input-upload-right" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+          <input type="checkbox" id="chk-export-cutouts" checked />
+          Include custom uploaded cutouts when exporting JSON
+        </label>
+
+        <div class="self-host-note">
+          <strong>Self-Hosting Tip (GitHub Pages / Netlify / Static Host):</strong><br />
+          For the fastest loading when sharing with family, save your two cutout images right next to <code>secret-santa.html</code> as <code>host-left.png</code> and <code>host-right.png</code>, then update <code>DEFAULT_CUTOUTS.left</code> and <code>DEFAULT_CUTOUTS.right</code> near the top of the <code>&lt;script&gt;</code> block to <code>'./host-left.png'</code> and <code>'./host-right.png'</code>.
+        </div>
+      </div>
+      <div class="win95-actions">
+        <button type="button" class="btn-90s btn-gold" id="btn-close-cutouts">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETRO TOAST NOTIFICATIONS -->
   <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
   <script>
     /**
-     * Secret Santa — Editorial Self-Contained Application
-     * Zero external dependencies, zero backend state.
-     *  - Salted UTF-8 XOR + Base64URL encoding for `#s=...` participant links.
-     *  - Randomized Minimum Remaining Values (MRV) backtracking solver for derangements.
+     * Secret Santa '98 — Self-Contained 1990s GeoCities Holiday Web App
+     * Zero external dependencies, zero backend storage.
+     *  - Salted UTF-8 XOR + Base64URL encryption for `#s=...` shareable links.
+     *  - Randomized Minimum Remaining Values (MRV) backtracking derangement solver.
+     *  - Smooth falling snow + unwrap confetti/starburst canvas engine.
      */
     (function () {
       'use strict';
 
       /* ======================================================================
-         1. CRYPTOGRAPHIC OBFUSCATION (UTF-8 Safe Salted XOR + Base64URL)
+         1. INJECT ANIMATED PIXEL-ART / RETRO SVG CHRISTMAS TREES
          ====================================================================== */
-      const SECRET_PEPPER = 'SS2026-Editorial-Paper-Ink-Oxblood!';
+      const TREE_SVG_MARKUP = `
+        <svg class="xmas-tree-svg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Trunk -->
+          <rect x="42" y="102" width="16" height="20" fill="#6B3E26" stroke="#2A1508" stroke-width="2" />
+          <!-- Gifts under tree -->
+          <rect x="16" y="108" width="18" height="14" fill="#CC0000" stroke="#000" stroke-width="1.5" />
+          <line x1="25" y1="108" x2="25" y2="122" stroke="#FFD700" stroke-width="2.5" />
+          <line x1="16" y1="115" x2="34" y2="115" stroke="#FFD700" stroke-width="2.5" />
+          <rect x="66" y="110" width="16" height="12" fill="#0066CC" stroke="#000" stroke-width="1.5" />
+          <line x1="74" y1="110" x2="74" y2="122" stroke="#FFFFFF" stroke-width="2" />
+          <!-- Evergreen Tiers -->
+          <polygon points="50,52 10,104 90,104" fill="#005E1A" stroke="#002D0C" stroke-width="2" />
+          <polygon points="50,34 18,78 82,78" fill="#007A22" stroke="#003B10" stroke-width="2" />
+          <polygon points="50,18 27,54 73,54" fill="#00992B" stroke="#004D15" stroke-width="2" />
+          <!-- Shimmering Animated Tinsel Garlands -->
+          <path class="tree-tinsel" d="M31,46 Q50,56 69,46" fill="none" stroke="#FFD700" stroke-width="2.6" stroke-linecap="round" />
+          <path class="tree-tinsel" d="M22,70 Q50,83 78,70" fill="none" stroke="#E8F4FF" stroke-width="2.8" stroke-linecap="round" />
+          <path class="tree-tinsel" d="M15,95 Q50,109 85,95" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" />
+          <!-- Blinking Colored Ornaments -->
+          <circle class="orn-1" cx="44" cy="40" r="3.5" fill="#FF2222" />
+          <circle class="orn-2" cx="58" cy="45" r="3.5" fill="#FFD700" />
+          <circle class="orn-3" cx="35" cy="64" r="4" fill="#00CCFF" />
+          <circle class="orn-1" cx="52" cy="68" r="4" fill="#FF33CC" />
+          <circle class="orn-2" cx="66" cy="63" r="4" fill="#FF2222" />
+          <circle class="orn-2" cx="27" cy="90" r="4.2" fill="#FFD700" />
+          <circle class="orn-3" cx="44" cy="94" r="4.2" fill="#FF2222" />
+          <circle class="orn-1" cx="60" cy="92" r="4.2" fill="#00FF66" />
+          <circle class="orn-3" cx="74" cy="89" r="4.2" fill="#00CCFF" />
+          <!-- Pulsing Golden Star Topper -->
+          <polygon class="tree-star" points="50,3 53.5,11 62,11.5 55.5,17 57.5,25 50,20.5 42.5,25 44.5,17 38,11.5 46.5,11" fill="#FFD700" stroke="#996600" stroke-width="1.2" />
+        </svg>
+      `;
+
+      document.querySelectorAll('[data-tree-slot]').forEach((slot) => {
+        slot.innerHTML = TREE_SVG_MARKUP;
+      });
+
+      /* ======================================================================
+         2. RETRO VISITOR HIT COUNTER (localStorage)
+         ====================================================================== */
+      function initVisitorCounter() {
+        const odometerEl = document.getElementById('visitor-odometer');
+        let count = 4821;
+        try {
+          const saved = parseInt(localStorage.getItem('ss98_visitor_hits'), 10);
+          count = Number.isFinite(saved) && saved >= 1 ? saved + 1 : 4821;
+          localStorage.setItem('ss98_visitor_hits', String(count));
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        const digits = String(count).padStart(6, '0').split('');
+        odometerEl.innerHTML = digits
+          .map((d) => `<span class="odometer-digit">${d}</span>`)
+          .join('');
+      }
+      initVisitorCounter();
+
+      /* ======================================================================
+         3. CRYPTOGRAPHIC OBFUSCATION (UTF-8 Safe Salted XOR + Base64URL)
+         ====================================================================== */
+      const SECRET_PEPPER = 'SS98-GeoCities-Tinsel-Snow-Magic!';
       const textEncoder = new TextEncoder();
       const textDecoder = new TextDecoder();
 
@@ -1159,17 +1838,12 @@
         for (let i = 0; i < bytes.length; i++) {
           binary += String.fromCharCode(bytes[i]);
         }
-        return btoa(binary)
-          .replace(/\+/g, '-')
-          .replace(/\//g, '_')
-          .replace(/=+$/, '');
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
       function base64UrlToBytes(str) {
         let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-        while (base64.length % 4 !== 0) {
-          base64 += '=';
-        }
+        while (base64.length % 4 !== 0) base64 += '=';
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) {
@@ -1179,7 +1853,7 @@
       }
 
       /**
-       * Encodes a payload object into a non-human-readable `#s=` token with a 3-byte random salt.
+       * Encrypts assignment payload with a 3-byte random salt into a Base64URL `#s=` token.
        */
       function encodePayload(obj) {
         const jsonBytes = textEncoder.encode(JSON.stringify(obj));
@@ -1203,7 +1877,7 @@
       }
 
       /**
-       * Decodes a `#s=` token back into the assignment payload object.
+       * Decrypts a `#s=` token back into its assignment payload object.
        */
       function decodePayload(token) {
         const bytes = base64UrlToBytes(token.trim());
@@ -1220,21 +1894,41 @@
 
         const parsed = JSON.parse(textDecoder.decode(plain));
         if (!parsed || typeof parsed.g !== 'string' || typeof parsed.r !== 'string') {
-          throw new Error('Invalid payload');
+          throw new Error('Malformed payload');
         }
         return parsed;
       }
 
       /* ======================================================================
-         2. APPLICATION STATE
+         4. APPLICATION STATE & DOM REFERENCES
          ====================================================================== */
+      const DEFAULT_CUTOUTS = {
+        left: 'https://googleusercontent.com/image_generation_content/5219309735947285888',
+        right: 'https://googleusercontent.com/image_generation_content/3604869220832106441'
+      };
+
+      const CUTOUT_STORAGE_KEYS = {
+        left: 'ss98_custom_cutout_left',
+        right: 'ss98_custom_cutout_right'
+      };
+
       const state = {
-        participants: [],       // [{ id, name, wishlist }]
-        exclusions: [],         // [{ id, fromId, toId, mutual }]
-        editingId: null,        // participant.id currently being edited inline
-        assignments: null,      // [{ giverId, recipientId, token, copied }]
-        isLocked: false,        // Prevents accidental edits/redraws after links are distributed
-        isPreviewMode: false
+        participants: [],
+        exclusions: [],
+        editingId: null,
+        assignments: null,
+        isLocked: false,
+        isPreviewMode: false,
+        snowEnabled: true,
+        rockingEnabled: true,
+        customCutouts: {
+          left: null,
+          right: null
+        },
+        cutoutFallbackActive: {
+          left: false,
+          right: false
+        }
       };
 
       function createId(prefix) {
@@ -1245,26 +1939,43 @@
         return state.participants.find((p) => p.id === id);
       }
 
-      /* ======================================================================
-         3. DOM REFERENCES
-         ====================================================================== */
       const els = {
         organizerView: document.getElementById('organizer-view'),
         revealView: document.getElementById('reveal-view'),
+        organizerQuickActions: document.getElementById('organizer-quick-actions'),
+        organizerHeroHeader: document.getElementById('organizer-hero-header'),
+        revealHeroHeader: document.getElementById('reveal-hero-header'),
 
-        // Masthead & Roster Actions
+        // Top Bar
         btnLoadSample: document.getElementById('btn-load-sample'),
-        btnImportJson: document.getElementById('btn-import-json'),
+        btnCustomizeCutouts: document.getElementById('btn-customize-cutouts'),
         btnExportJson: document.getElementById('btn-export-json'),
-        btnImportJsonSide: document.getElementById('btn-import-json-side'),
-        btnExportJsonSide: document.getElementById('btn-export-json-side'),
+        btnImportJson: document.getElementById('btn-import-json'),
         btnClearAll: document.getElementById('btn-clear-all'),
         importFileInput: document.getElementById('import-file-input'),
+        btnToggleRocking: document.getElementById('btn-toggle-rocking'),
+        btnToggleSnow: document.getElementById('btn-toggle-snow'),
 
-        // Event inputs
+        // Cutouts Modal
+        cutoutsModal: document.getElementById('cutouts-modal'),
+        btnCloseCutouts: document.getElementById('btn-close-cutouts'),
+        btnCloseCutoutsX: document.getElementById('btn-close-cutouts-x'),
+        previewCutoutLeft: document.getElementById('preview-cutout-left'),
+        previewCutoutRight: document.getElementById('preview-cutout-right'),
+        statusCutoutLeft: document.getElementById('status-cutout-left'),
+        statusCutoutRight: document.getElementById('status-cutout-right'),
+        btnUploadLeft: document.getElementById('btn-upload-left'),
+        btnUploadRight: document.getElementById('btn-upload-right'),
+        btnResetLeft: document.getElementById('btn-reset-left'),
+        btnResetRight: document.getElementById('btn-reset-right'),
+        inputUploadLeft: document.getElementById('input-upload-left'),
+        inputUploadRight: document.getElementById('input-upload-right'),
+        chkExportCutouts: document.getElementById('chk-export-cutouts'),
+
+        // Event Details
         eventTitle: document.getElementById('event-title'),
-        eventBudget: document.getElementById('event-budget'),
         eventDate: document.getElementById('event-date'),
+        eventBudget: document.getElementById('event-budget'),
         eventNotes: document.getElementById('event-notes'),
 
         // Participants
@@ -1287,9 +1998,10 @@
         drawErrorBox: document.getElementById('draw-error-box'),
         btnDrawNames: document.getElementById('btn-draw-names'),
         btnToggleLock: document.getElementById('btn-toggle-lock'),
+        lockStatusPill: document.getElementById('lock-status-pill'),
         drawStatusNote: document.getElementById('draw-status-note'),
 
-        // Blind Distribution
+        // Distribution
         distributionPanel: document.getElementById('distribution-panel'),
         sentProgressMeta: document.getElementById('sent-progress-meta'),
         baseUrlInput: document.getElementById('base-url-input'),
@@ -1322,18 +2034,18 @@
         revealFooter: document.getElementById('reveal-footer'),
         btnCreateOwn: document.getElementById('btn-create-own'),
 
-        // Modal, Toast & Canvas
+        // Modal, Toast & Snow Canvas
         modal: document.getElementById('custom-modal'),
         modalTitle: document.getElementById('modal-title'),
         modalBody: document.getElementById('modal-body'),
         modalCancel: document.getElementById('modal-cancel'),
         modalConfirm: document.getElementById('modal-confirm'),
         toastRegion: document.getElementById('toast-region'),
-        flecksCanvas: document.getElementById('flecks-canvas')
+        snowCanvas: document.getElementById('snow-canvas')
       };
 
       /* ======================================================================
-         4. UTILITIES (Toast, Confirmation Modal, Clipboard)
+         5. TOASTS, WIN95 CONFIRMATION MODAL & CLIPBOARD
          ====================================================================== */
       function showToast(message) {
         const el = document.createElement('div');
@@ -1347,24 +2059,24 @@
         }, 2500);
       }
 
-      let pendingConfirmAction = null;
-      function openConfirm({ title, message, confirmLabel = 'Continue', onConfirm }) {
+      let pendingConfirm = null;
+      function openConfirm({ title, message, confirmLabel = 'OK', onConfirm }) {
         els.modalTitle.textContent = title;
         els.modalBody.textContent = message;
         els.modalConfirm.textContent = confirmLabel;
-        pendingConfirmAction = onConfirm;
+        pendingConfirm = onConfirm;
         els.modal.classList.remove('hidden');
         els.modalCancel.focus();
       }
 
       function closeConfirm() {
         els.modal.classList.add('hidden');
-        pendingConfirmAction = null;
+        pendingConfirm = null;
       }
 
       els.modalCancel.addEventListener('click', closeConfirm);
       els.modalConfirm.addEventListener('click', () => {
-        const fn = pendingConfirmAction;
+        const fn = pendingConfirm;
         closeConfirm();
         if (typeof fn === 'function') fn();
       });
@@ -1372,14 +2084,264 @@
         if (e.target === els.modal) closeConfirm();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !els.modal.classList.contains('hidden')) {
-          closeConfirm();
+        if (e.key === 'Escape') {
+          if (!els.modal.classList.contains('hidden')) closeConfirm();
+          if (!els.cutoutsModal.classList.contains('hidden')) closeCutoutsModal();
         }
       });
 
-      /**
-       * Reliable clipboard copy using execCommand with navigator.clipboard fallback.
-       */
+      /* ======================================================================
+         5B. HERO CUTOUT TRANSPARENCY KNOCKOUT, FALLBACK & CUSTOMIZATION
+         ====================================================================== */
+      function knockoutMidnightBackground(imgEl) {
+        const maxDim = 480;
+        const scale = Math.min(1, maxDim / Math.max(imgEl.naturalWidth || 1, imgEl.naturalHeight || 1));
+        const w = Math.max(1, Math.round((imgEl.naturalWidth || 1) * scale));
+        const h = Math.max(1, Math.round((imgEl.naturalHeight || 1) * scale));
+
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        octx.drawImage(imgEl, 0, 0, w, h);
+
+        const imgData = octx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const TARGET_R = 0;
+        const TARGET_G = 0;
+        const TARGET_B = 51;
+        const TOLERANCE_SQ = 48 * 48;
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0;
+        let tail = 0;
+
+        function isBackgroundPixel(idx) {
+          const p = idx * 4;
+          if (data[p + 3] < 20) return true;
+          const dr = data[p] - TARGET_R;
+          const dg = data[p + 1] - TARGET_G;
+          const db = data[p + 2] - TARGET_B;
+          return dr * dr + dg * dg + db * db <= TOLERANCE_SQ;
+        }
+
+        function tryEnqueue(x, y) {
+          const idx = y * w + x;
+          if (visited[idx]) return;
+          if (isBackgroundPixel(idx)) {
+            visited[idx] = 1;
+            queue[tail++] = idx;
+          }
+        }
+
+        for (let x = 0; x < w; x++) {
+          tryEnqueue(x, 0);
+          tryEnqueue(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          tryEnqueue(0, y);
+          tryEnqueue(w - 1, y);
+        }
+
+        let removedCount = 0;
+        while (head < tail) {
+          const idx = queue[head++];
+          const p = idx * 4;
+          data[p + 3] = 0;
+          removedCount++;
+
+          const x = idx % w;
+          const y = (idx - x) / w;
+
+          if (x > 0) tryEnqueue(x - 1, y);
+          if (x < w - 1) tryEnqueue(x + 1, y);
+          if (y > 0) tryEnqueue(x, y - 1);
+          if (y < h - 1) tryEnqueue(x, y + 1);
+        }
+
+        if (removedCount > 0) {
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x;
+              if (visited[idx]) continue;
+              if (visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w]) {
+                const p = idx * 4;
+                const r = data[p], g = data[p + 1], b = data[p + 2];
+                const dist = Math.hypot(r - TARGET_R, g - TARGET_G, b - TARGET_B);
+                if (dist < 72 && r < 80 && g < 80 && b < 120) {
+                  data[p + 3] = Math.round(data[p + 3] * Math.max(0, (dist - 36) / 36));
+                }
+              }
+            }
+          }
+        }
+
+        octx.putImageData(imgData, 0, 0);
+        return off.toDataURL('image/png');
+      }
+
+      function updateHeroFallbackBackdrop() {
+        const anyFallback = state.cutoutFallbackActive.left || state.cutoutFallbackActive.right;
+        els.organizerHeroHeader.classList.toggle('cutout-fallback-bg', anyFallback);
+        els.revealHeroHeader.classList.toggle('cutout-fallback-bg', anyFallback);
+      }
+
+      function applyCutoutSrc(side, src, statusText, isFallback) {
+        state.cutoutFallbackActive[side] = Boolean(isFallback);
+        updateHeroFallbackBackdrop();
+
+        const placeholderText = side === 'left' ? 'Host+Left' : 'Host+Right';
+        const fallbackPlaceholder = `https://placehold.co/180x240/000033/FFD700?text=${placeholderText}`;
+
+        document.querySelectorAll(`[data-cutout-side="${side}"]`).forEach((img) => {
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = fallbackPlaceholder;
+          };
+          img.src = src;
+        });
+
+        const previewImg = side === 'left' ? els.previewCutoutLeft : els.previewCutoutRight;
+        const statusEl = side === 'left' ? els.statusCutoutLeft : els.statusCutoutRight;
+        if (previewImg) {
+          previewImg.onerror = () => {
+            previewImg.onerror = null;
+            previewImg.src = fallbackPlaceholder;
+          };
+          previewImg.src = src;
+        }
+        if (statusEl) {
+          statusEl.textContent = statusText;
+        }
+      }
+
+      function loadAndProcessCutout(side, rawSource, isCustom) {
+        const label = isCustom ? 'Custom' : 'Default';
+        const statusEl = side === 'left' ? els.statusCutoutLeft : els.statusCutoutRight;
+        if (statusEl) statusEl.textContent = 'Processing cutout...';
+
+        const probe = new Image();
+        if (!rawSource.startsWith('data:')) {
+          probe.crossOrigin = 'anonymous';
+        }
+
+        probe.onload = () => {
+          try {
+            const transparentDataUrl = knockoutMidnightBackground(probe);
+            applyCutoutSrc(side, transparentDataUrl, `${label} (Transparent PNG)`, false);
+          } catch (err) {
+            applyCutoutSrc(side, rawSource, `${label} (#000033 Blend)`, true);
+          }
+        };
+
+        probe.onerror = () => {
+          applyCutoutSrc(side, rawSource, `${label} (#000033 Blend)`, true);
+        };
+
+        probe.src = rawSource;
+      }
+
+      function initHeroCutouts() {
+        ['left', 'right'].forEach((side) => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem(CUTOUT_STORAGE_KEYS[side]);
+          } catch (err) {
+            saved = null;
+          }
+          if (saved && saved.startsWith('data:image/')) {
+            state.customCutouts[side] = saved;
+            loadAndProcessCutout(side, saved, true);
+          } else {
+            state.customCutouts[side] = null;
+            loadAndProcessCutout(side, DEFAULT_CUTOUTS[side], false);
+          }
+        });
+      }
+
+      function handleCutoutUpload(side, file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+            showToast('Please choose a valid image file!');
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const processed = knockoutMidnightBackground(img);
+              state.customCutouts[side] = processed;
+              try {
+                localStorage.setItem(CUTOUT_STORAGE_KEYS[side], processed);
+              } catch (storageErr) {
+                showToast('Cutout updated (too large for browser storage, active for this session).');
+              }
+              applyCutoutSrc(side, processed, 'Custom (Transparent PNG)', false);
+              showToast(`Updated ${side} host cutout!`);
+            } catch (err) {
+              state.customCutouts[side] = dataUrl;
+              applyCutoutSrc(side, dataUrl, 'Custom Image', false);
+              showToast(`Updated ${side} host cutout!`);
+            }
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function resetCutout(side) {
+        state.customCutouts[side] = null;
+        try {
+          localStorage.removeItem(CUTOUT_STORAGE_KEYS[side]);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        loadAndProcessCutout(side, DEFAULT_CUTOUTS[side], false);
+        showToast(`Reset ${side} cutout to default!`);
+      }
+
+      function openCutoutsModal() {
+        els.cutoutsModal.classList.remove('hidden');
+      }
+
+      function closeCutoutsModal() {
+        els.cutoutsModal.classList.add('hidden');
+      }
+
+      els.btnCustomizeCutouts.addEventListener('click', openCutoutsModal);
+      els.btnCloseCutouts.addEventListener('click', closeCutoutsModal);
+      els.btnCloseCutoutsX.addEventListener('click', closeCutoutsModal);
+      els.cutoutsModal.addEventListener('click', (e) => {
+        if (e.target === els.cutoutsModal) closeCutoutsModal();
+      });
+
+      els.btnUploadLeft.addEventListener('click', () => {
+        els.inputUploadLeft.value = '';
+        els.inputUploadLeft.click();
+      });
+      els.btnUploadRight.addEventListener('click', () => {
+        els.inputUploadRight.value = '';
+        els.inputUploadRight.click();
+      });
+      els.inputUploadLeft.addEventListener('change', (e) => {
+        handleCutoutUpload('left', e.target.files && e.target.files[0]);
+      });
+      els.inputUploadRight.addEventListener('change', (e) => {
+        handleCutoutUpload('right', e.target.files && e.target.files[0]);
+      });
+      els.btnResetLeft.addEventListener('click', () => resetCutout('left'));
+      els.btnResetRight.addEventListener('click', () => resetCutout('right'));
+
+      els.btnToggleRocking.addEventListener('click', () => {
+        state.rockingEnabled = !state.rockingEnabled;
+        document.body.classList.toggle('rocking-paused', !state.rockingEnabled);
+        els.btnToggleRocking.textContent = state.rockingEnabled ? '[Rocking: ON]' : '[Rocking: OFF]';
+      });
+
       function copyText(text) {
         try {
           const area = document.createElement('textarea');
@@ -1405,7 +2367,7 @@
       }
 
       /* ======================================================================
-         5. SMART MATCHING SOLVER (Randomized MRV Backtracking)
+         6. SMART MATCHING SOLVER (Randomized MRV Backtracking)
          ====================================================================== */
       function shuffle(arr) {
         const copy = arr.slice();
@@ -1418,13 +2380,10 @@
         return copy;
       }
 
-      /**
-       * Solves for a valid Secret Santa derangement respecting all mutual & one-way exclusions.
-       */
       function solveDraw(participants, exclusions) {
         const n = participants.length;
         if (n < 2) {
-          return { error: 'Add at least two participants before drawing names.' };
+          return { error: 'Add at least 2 participants before drawing names!' };
         }
 
         const forbidden = new Map();
@@ -1444,7 +2403,7 @@
 
           if (candidates.length === 0) {
             return {
-              error: `No valid match is possible because ${giver.name} is excluded from drawing everyone else. Remove an exclusion rule and try again.`
+              error: `Impossible draw: ${giver.name} is excluded from drawing everyone else! Remove an exclusion rule and try again.`
             };
           }
           allowed.set(giver.id, shuffle(candidates));
@@ -1457,12 +2416,11 @@
           }
           if (incoming === 0) {
             return {
-              error: `No valid match is possible because nobody is allowed to draw ${target.name}. Relax the exclusion rules and try again.`
+              error: `Impossible draw: Nobody is allowed to draw ${target.name}! Relax your exclusion rules and try again.`
             };
           }
         }
 
-        // Minimum Remaining Values ordering for rapid backtracking
         const orderedGivers = participants.slice().sort(
           (a, b) => allowed.get(a.id).length - allowed.get(b.id).length
         );
@@ -1496,7 +2454,7 @@
 
         if (!backtrack(0)) {
           return {
-            error: 'No valid arrangement exists with the current exclusion rules. Remove one or more exclusions and try again.'
+            error: 'No valid Secret Santa arrangement exists with these exclusion rules. Try removing a rule!'
           };
         }
 
@@ -1511,7 +2469,7 @@
       }
 
       /* ======================================================================
-         6. TOKEN REFRESH & LOCK STATE
+         7. TOKEN REFRESH, LOCK STATE & RENDERING
          ====================================================================== */
       function refreshTokens() {
         if (!state.assignments) return;
@@ -1547,103 +2505,89 @@
         }
       }
 
-      function updateLockControls() {
+      function updateLockUI() {
         const locked = state.isLocked;
         els.newPersonName.disabled = locked;
         els.newPersonWishlist.disabled = locked;
         els.btnAddParticipant.disabled = locked;
         els.exclType.disabled = locked;
 
-        const hasParticipants = state.participants.length > 0;
-        els.exclPersonA.disabled = locked || !hasParticipants;
-        els.exclPersonB.disabled = locked || !hasParticipants;
-        els.btnAddExclusion.disabled = locked || !hasParticipants;
-
+        const hasPeople = state.participants.length > 0;
+        els.exclPersonA.disabled = locked || !hasPeople;
+        els.exclPersonB.disabled = locked || !hasPeople;
+        els.btnAddExclusion.disabled = locked || !hasPeople;
         els.btnDrawNames.disabled = locked;
 
         if (state.assignments) {
-          els.btnDrawNames.textContent = 'Redraw names';
+          els.btnDrawNames.textContent = '*** REDRAW NAMES! ***';
           els.btnToggleLock.classList.remove('hidden');
-          els.btnToggleLock.textContent = locked ? 'Unlock draw' : 'Lock draw';
+          els.btnToggleLock.textContent = locked ? 'Unlock Draw' : 'Lock Draw';
+          els.lockStatusPill.textContent = locked ? 'LOCKED' : 'DRAWN';
           els.drawStatusNote.textContent = locked
-            ? 'Draw is locked. Unlock to edit participants, change exclusions, or redraw.'
-            : 'Names are drawn. Lock the draw once you begin sending links so pairings cannot be changed accidentally.';
+            ? 'Draw is LOCKED! Unlock if you need to edit participants, change exclusions, or redraw.'
+            : 'Names are drawn! Click "Lock Draw" before sending links so nobody accidentally changes the pairings.';
         } else {
-          els.btnDrawNames.textContent = 'Draw names';
+          els.btnDrawNames.textContent = '*** DRAW NAMES! ***';
           els.btnToggleLock.classList.add('hidden');
+          els.lockStatusPill.textContent = 'READY';
           els.drawStatusNote.textContent =
-            'Pairings stay hidden so you can take part in the exchange too.';
+            'Matches stay 100% hidden so you can play too! Every secret link stores its encrypted match right in the URL hash.';
         }
       }
 
-      /* ======================================================================
-         7. RENDERING — ORGANIZER VIEW
-         ====================================================================== */
       function renderParticipants() {
         const count = state.participants.length;
-        els.participantCount.textContent = `${count} ${count === 1 ? 'person' : 'people'}`;
+        els.participantCount.textContent = `${count} ${count === 1 ? 'PERSON' : 'PEOPLE'}`;
 
         if (count === 0) {
           els.participantList.innerHTML =
-            '<div class="empty-note">No participants yet. Add names above or choose Load sample family to try it out.</div>';
+            '<div class="empty-cell">No participants added yet! Add family members above or click "Load Sample Family".</div>';
           return;
         }
 
         els.participantList.innerHTML = '';
         state.participants.forEach((p) => {
           const row = document.createElement('div');
-          row.className = 'participant-row';
+          row.className = 'retro-list-row';
 
           if (state.editingId === p.id && !state.isLocked) {
             const form = document.createElement('form');
-            form.className = 'inline-edit-form';
+            form.className = 'inline-edit-grid';
             form.autocomplete = 'off';
 
-            const nameWrap = document.createElement('div');
-            nameWrap.className = 'field';
             const nameInput = document.createElement('input');
             nameInput.type = 'text';
             nameInput.value = p.name;
             nameInput.maxLength = 50;
             nameInput.required = true;
-            nameInput.setAttribute('aria-label', 'Edit participant name');
-            nameWrap.appendChild(nameInput);
+            nameInput.setAttribute('aria-label', 'Edit name');
 
-            const wishWrap = document.createElement('div');
-            wishWrap.className = 'field';
             const wishInput = document.createElement('input');
             wishInput.type = 'text';
             wishInput.value = p.wishlist || '';
-            wishInput.placeholder = 'Wishlist or notes (optional)';
+            wishInput.placeholder = 'Wishlist / hints (optional)';
             wishInput.maxLength = 180;
-            wishInput.setAttribute('aria-label', 'Edit participant wishlist');
-            wishWrap.appendChild(wishInput);
+            wishInput.setAttribute('aria-label', 'Edit wishlist');
 
             const actions = document.createElement('div');
             actions.className = 'row-actions';
 
             const saveBtn = document.createElement('button');
             saveBtn.type = 'submit';
-            saveBtn.className = 'btn btn-ink';
-            saveBtn.style.minHeight = '36px';
-            saveBtn.style.padding = '6px 14px';
+            saveBtn.className = 'btn-90s btn-sm btn-green';
             saveBtn.textContent = 'Save';
 
             const cancelBtn = document.createElement('button');
             cancelBtn.type = 'button';
-            cancelBtn.className = 'btn-text btn-text-muted';
+            cancelBtn.className = 'btn-90s btn-sm';
             cancelBtn.textContent = 'Cancel';
             cancelBtn.addEventListener('click', () => {
               state.editingId = null;
               renderParticipants();
             });
 
-            actions.appendChild(saveBtn);
-            actions.appendChild(cancelBtn);
-
-            form.appendChild(nameWrap);
-            form.appendChild(wishWrap);
-            form.appendChild(actions);
+            actions.append(saveBtn, cancelBtn);
+            form.append(nameInput, wishInput, actions);
 
             form.addEventListener('submit', (e) => {
               e.preventDefault();
@@ -1651,11 +2595,11 @@
               const cleanWish = wishInput.value.trim();
               if (!cleanName) return;
 
-              const duplicate = state.participants.some(
+              const dup = state.participants.some(
                 (other) => other.id !== p.id && other.name.toLowerCase() === cleanName.toLowerCase()
               );
-              if (duplicate) {
-                showToast(`${cleanName} is already on the list.`);
+              if (dup) {
+                showToast(`${cleanName} is already on the list!`);
                 return;
               }
 
@@ -1664,7 +2608,7 @@
               state.editingId = null;
               refreshTokens();
               renderAll();
-              showToast(`Updated ${cleanName}.`);
+              showToast(`Updated ${cleanName}!`);
             });
 
             row.appendChild(form);
@@ -1674,18 +2618,18 @@
           }
 
           const main = document.createElement('div');
-          main.className = 'participant-main';
+          main.className = 'row-main';
 
-          const nameEl = document.createElement('div');
-          nameEl.className = 'participant-name';
-          nameEl.textContent = p.name;
-          main.appendChild(nameEl);
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'person-name';
+          nameDiv.textContent = p.name;
+          main.appendChild(nameDiv);
 
           if (p.wishlist) {
-            const wishEl = document.createElement('div');
-            wishEl.className = 'participant-wishlist';
-            wishEl.textContent = p.wishlist;
-            main.appendChild(wishEl);
+            const wishDiv = document.createElement('div');
+            wishDiv.className = 'person-wish';
+            wishDiv.textContent = `Wishlist: ${p.wishlist}`;
+            main.appendChild(wishDiv);
           }
 
           const actions = document.createElement('div');
@@ -1693,7 +2637,7 @@
 
           const editBtn = document.createElement('button');
           editBtn.type = 'button';
-          editBtn.className = 'btn-text btn-text-muted';
+          editBtn.className = 'btn-90s btn-sm';
           editBtn.textContent = 'Edit';
           editBtn.disabled = state.isLocked;
           editBtn.addEventListener('click', () => {
@@ -1701,12 +2645,12 @@
             renderParticipants();
           });
 
-          const removeBtn = document.createElement('button');
-          removeBtn.type = 'button';
-          removeBtn.className = 'btn-text btn-text-muted btn-text-danger';
-          removeBtn.textContent = 'Remove';
-          removeBtn.disabled = state.isLocked;
-          removeBtn.addEventListener('click', () => {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-90s btn-sm btn-red';
+          delBtn.textContent = 'Delete';
+          delBtn.disabled = state.isLocked;
+          delBtn.addEventListener('click', () => {
             state.participants = state.participants.filter((x) => x.id !== p.id);
             state.exclusions = state.exclusions.filter((r) => r.fromId !== p.id && r.toId !== p.id);
             if (state.editingId === p.id) state.editingId = null;
@@ -1714,16 +2658,13 @@
             renderAll();
           });
 
-          actions.appendChild(editBtn);
-          actions.appendChild(removeBtn);
-
-          row.appendChild(main);
-          row.appendChild(actions);
+          actions.append(editBtn, delBtn);
+          row.append(main, actions);
           els.participantList.appendChild(row);
         });
       }
 
-      function renderExclusionControls() {
+      function renderExclusions() {
         const prevA = els.exclPersonA.value;
         const prevB = els.exclPersonB.value;
 
@@ -1731,17 +2672,15 @@
         els.exclPersonB.innerHTML = '';
 
         if (state.participants.length === 0) {
-          els.exclPersonA.add(new Option('Add participants first', ''));
-          els.exclPersonB.add(new Option('Add participants first', ''));
+          els.exclPersonA.add(new Option('-- Add people first --', ''));
+          els.exclPersonB.add(new Option('-- Add people first --', ''));
         } else {
           state.participants.forEach((p) => {
             els.exclPersonA.add(new Option(p.name, p.id));
             els.exclPersonB.add(new Option(p.name, p.id));
           });
 
-          if (state.participants.some((p) => p.id === prevA)) {
-            els.exclPersonA.value = prevA;
-          }
+          if (state.participants.some((p) => p.id === prevA)) els.exclPersonA.value = prevA;
           if (state.participants.some((p) => p.id === prevB)) {
             els.exclPersonB.value = prevB;
           } else if (state.participants.length > 1) {
@@ -1750,11 +2689,11 @@
         }
 
         const count = state.exclusions.length;
-        els.exclusionCount.textContent = `${count} ${count === 1 ? 'rule' : 'rules'}`;
+        els.exclusionCount.textContent = `${count} ${count === 1 ? 'RULE' : 'RULES'}`;
 
         if (count === 0) {
           els.exclusionList.innerHTML =
-            '<div class="empty-note">No exclusions set. Anyone may draw anyone else.</div>';
+            '<div class="empty-cell">No exclusion rules set. Anyone can draw anyone else!</div>';
           return;
         }
 
@@ -1765,46 +2704,35 @@
           if (!personA || !personB) return;
 
           const row = document.createElement('div');
-          row.className = 'exclusion-row';
+          row.className = 'retro-list-row';
 
           const text = document.createElement('div');
+          text.className = 'row-main';
+          text.style.fontSize = '13px';
           if (rule.mutual) {
-            text.innerHTML = '';
-            const a = document.createElement('span');
-            a.textContent = personA.name;
-            const rel1 = document.createElement('span');
-            rel1.className = 'exclusion-relation';
-            rel1.textContent = ' and ';
-            const b = document.createElement('span');
-            b.textContent = personB.name;
-            const rel2 = document.createElement('span');
-            rel2.className = 'exclusion-relation';
-            rel2.textContent = ' cannot draw each other';
-            text.append(a, rel1, b, rel2);
+            text.innerHTML = `<strong style="color:#FFD700;"></strong> and <strong style="color:#FFD700;"></strong> cannot draw each other`;
+            const strongs = text.querySelectorAll('strong');
+            strongs[0].textContent = personA.name;
+            strongs[1].textContent = personB.name;
           } else {
-            const a = document.createElement('span');
-            a.textContent = personA.name;
-            const rel = document.createElement('span');
-            rel.className = 'exclusion-relation';
-            rel.textContent = ' cannot draw ';
-            const b = document.createElement('span');
-            b.textContent = personB.name;
-            text.append(a, rel, b);
+            text.innerHTML = `<strong style="color:#FFD700;"></strong> cannot draw <strong style="color:#FFD700;"></strong>`;
+            const strongs = text.querySelectorAll('strong');
+            strongs[0].textContent = personA.name;
+            strongs[1].textContent = personB.name;
           }
 
-          const rmBtn = document.createElement('button');
-          rmBtn.type = 'button';
-          rmBtn.className = 'btn-text btn-text-muted btn-text-danger';
-          rmBtn.textContent = 'Remove';
-          rmBtn.disabled = state.isLocked;
-          rmBtn.addEventListener('click', () => {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-90s btn-sm btn-red';
+          delBtn.textContent = 'Delete';
+          delBtn.disabled = state.isLocked;
+          delBtn.addEventListener('click', () => {
             state.exclusions = state.exclusions.filter((r) => r.id !== rule.id);
             invalidateDraw();
             renderAll();
           });
 
-          row.appendChild(text);
-          row.appendChild(rmBtn);
+          row.append(text, delBtn);
           els.exclusionList.appendChild(row);
         });
       }
@@ -1831,7 +2759,7 @@
         updateFileProtocolNotice();
 
         const copiedCount = state.assignments.filter((a) => a.copied).length;
-        els.sentProgressMeta.textContent = `${copiedCount} of ${state.assignments.length} copied`;
+        els.sentProgressMeta.textContent = `${copiedCount} OF ${state.assignments.length} COPIED`;
 
         els.shareList.innerHTML = '';
         state.assignments.forEach((item) => {
@@ -1839,81 +2767,79 @@
           if (!giver) return;
 
           const row = document.createElement('div');
-          row.className = 'share-row';
+          row.className = 'retro-list-row';
 
-          const personDiv = document.createElement('div');
-          personDiv.className = 'share-person';
-
+          const left = document.createElement('div');
+          left.className = 'row-main';
           const nameSpan = document.createElement('span');
-          nameSpan.className = 'participant-name';
+          nameSpan.className = 'person-name';
           nameSpan.textContent = giver.name;
-          personDiv.appendChild(nameSpan);
+          left.appendChild(nameSpan);
 
           if (item.copied) {
-            const copiedEl = document.createElement('span');
-            copiedEl.className = 'copied-mark';
-            copiedEl.textContent = 'Copied';
-            personDiv.appendChild(copiedEl);
+            const tag = document.createElement('span');
+            tag.className = 'copied-tag';
+            tag.textContent = 'COPIED';
+            left.appendChild(tag);
           }
 
           const actions = document.createElement('div');
-          actions.className = 'share-actions';
+          actions.className = 'row-actions';
 
           const btnLink = document.createElement('button');
           btnLink.type = 'button';
-          btnLink.className = 'btn-text';
-          btnLink.textContent = 'Copy link';
+          btnLink.className = 'btn-90s btn-sm btn-gold';
+          btnLink.textContent = 'Copy Link';
           btnLink.addEventListener('click', () => {
             copyText(buildShareUrl(item.token));
             item.copied = true;
             renderDistribution();
-            showToast(`Copied link for ${giver.name}.`);
+            showToast(`Copied secret link for ${giver.name}!`);
           });
 
           const btnMsg = document.createElement('button');
           btnMsg.type = 'button';
-          btnMsg.className = 'btn-text';
-          btnMsg.textContent = 'Copy message';
+          btnMsg.className = 'btn-90s btn-sm btn-green';
+          btnMsg.textContent = 'Copy Message';
           btnMsg.addEventListener('click', () => {
             const url = buildShareUrl(item.token);
             const eventName = els.eventTitle.value.trim() || 'Secret Santa';
             const date = els.eventDate.value.trim();
             const budget = els.eventBudget.value.trim();
-
-            const details = [date, budget ? `Budget: ${budget}` : ''].filter(Boolean).join(' · ');
+            const details = [date, budget ? `Budget: ${budget}` : ''].filter(Boolean).join(' | ');
             const msg = details
-              ? `Hi ${giver.name}, you're invited to ${eventName} (${details}). Open your private link to see who you drew: ${url}`
-              : `Hi ${giver.name}, you're invited to ${eventName}. Open your private link to see who you drew: ${url}`;
+              ? `Merry Christmas ${giver.name}! You're invited to ${eventName} (${details}). Click your private link to unwrap your Secret Santa match: ${url}`
+              : `Merry Christmas ${giver.name}! You're invited to ${eventName}. Click your private link to unwrap your Secret Santa match: ${url}`;
 
             copyText(msg);
             item.copied = true;
             renderDistribution();
-            showToast(`Copied message for ${giver.name}.`);
+            showToast(`Copied text message for ${giver.name}!`);
           });
 
-          const btnPreview = document.createElement('button');
-          btnPreview.type = 'button';
-          btnPreview.className = 'btn-text btn-text-muted';
-          btnPreview.textContent = 'Preview';
-          btnPreview.addEventListener('click', () => {
+          const btnTest = document.createElement('button');
+          btnTest.type = 'button';
+          btnTest.className = 'btn-90s btn-sm';
+          btnTest.textContent = 'Test Reveal';
+          btnTest.addEventListener('click', () => {
             openConfirm({
-              title: `Preview ${giver.name}'s link?`,
-              message: `Opening the assignment inside preview mode will reveal who ${giver.name} drew. Continue only if you are testing the invitation or do not mind seeing this match.`,
-              confirmLabel: 'Open preview',
+              title: `Spoiler Alert: Test ${giver.name}'s Link?`,
+              message: `If you unwrap the gift inside Test Reveal, you will see who ${giver.name} drew! Continue only if you want to preview the holiday card or don't mind seeing this match.`,
+              confirmLabel: 'Open Test Reveal',
               onConfirm: () => showRevealFromToken(item.token, giver.name)
             });
           });
 
-          actions.append(btnLink, btnMsg, btnPreview);
-          row.append(personDiv, actions);
+          actions.append(btnLink, btnMsg, btnTest);
+          row.append(left, actions);
           els.shareList.appendChild(row);
         });
       }
 
       function renderAll() {
         renderParticipants();
-        renderExclusionControls();
-        updateLockControls();
+        renderExclusions();
+        updateLockUI();
         renderDistribution();
       }
 
@@ -1929,7 +2855,7 @@
         if (!name) return;
 
         if (state.participants.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
-          showToast(`${name} is already on the list.`);
+          showToast(`${name} is already on the list!`);
           return;
         }
 
@@ -1950,7 +2876,7 @@
         if (!fromId || !toId) return;
 
         if (fromId === toId) {
-          showToast('Participants are already prevented from drawing themselves.');
+          showToast('People are already prevented from drawing themselves!');
           return;
         }
 
@@ -1961,7 +2887,7 @@
         });
 
         if (exists) {
-          showToast('That exclusion rule is already listed.');
+          showToast('That exclusion rule is already added!');
           return;
         }
 
@@ -1971,8 +2897,7 @@
         renderAll();
       });
 
-      // Live-update encoded tokens when event metadata changes
-      [els.eventTitle, els.eventBudget, els.eventDate, els.eventNotes].forEach((field) => {
+      [els.eventTitle, els.eventDate, els.eventBudget, els.eventNotes].forEach((field) => {
         field.addEventListener('input', refreshTokens);
       });
 
@@ -1991,7 +2916,7 @@
         state.isLocked = false;
         refreshTokens();
         renderAll();
-        showToast('Names drawn. Secret links are ready.');
+        showToast('HO HO HO! Secret Santa names drawn!');
         els.distributionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
@@ -1999,9 +2924,9 @@
         if (state.isLocked) return;
         if (state.assignments) {
           openConfirm({
-            title: 'Redraw all names?',
-            message: 'This creates a new set of pairings. Any links you have already sent will no longer match the new draw.',
-            confirmLabel: 'Redraw names',
+            title: 'Redraw All Secret Santa Names?',
+            message: 'This will shuffle a brand new set of matches. Any links you already sent out will no longer match the new draw!',
+            confirmLabel: 'Yes, Redraw!',
             onConfirm: runDraw
           });
         } else {
@@ -2014,25 +2939,23 @@
         state.isLocked = !state.isLocked;
         if (state.isLocked) state.editingId = null;
         renderAll();
-        showToast(state.isLocked ? 'Draw locked.' : 'Draw unlocked.');
+        showToast(state.isLocked ? 'Draw is now LOCKED!' : 'Draw UNLOCKED!');
       });
 
-      // Base URL initialization & reset
       els.baseUrlInput.value = window.location.href.split('#')[0];
       els.baseUrlInput.addEventListener('input', updateFileProtocolNotice);
       els.btnResetBaseUrl.addEventListener('click', () => {
         els.baseUrlInput.value = window.location.href.split('#')[0];
         updateFileProtocolNotice();
-        showToast('Base URL reset to current page.');
+        showToast('Base URL reset to current address!');
       });
 
-      // Emergency Organizer Peek
       els.btnOrganizerPeek.addEventListener('click', () => {
         if (!state.assignments) return;
         openConfirm({
-          title: 'Reveal all pairings?',
-          message: 'This displays every giver and recipient on your screen. Use this only if someone misplaced their link or you need to verify the draw.',
-          confirmLabel: 'Show pairings',
+          title: 'Emergency Organizer Peek (SPOILERS!)',
+          message: 'This will display EVERY giver and recipient on your screen! Only continue if someone lost their link or you need to verify the draw.',
+          confirmLabel: 'Show All Matches',
           onConfirm: () => {
             els.peekTable.innerHTML = '';
             state.assignments.forEach((item) => {
@@ -2044,12 +2967,12 @@
               row.className = 'peek-row';
 
               const left = document.createElement('span');
-              left.className = 'peek-giver';
+              left.style.color = '#FFD700';
               left.textContent = giver.name;
 
               const right = document.createElement('span');
-              right.className = 'peek-recipient';
-              right.textContent = `gives to ${recipient.name}`;
+              right.style.color = '#66FFFF';
+              right.textContent = `==> ${recipient.name}`;
 
               row.append(left, right);
               els.peekTable.appendChild(row);
@@ -2064,24 +2987,24 @@
       });
 
       /* ======================================================================
-         9. SAMPLE FAMILY, IMPORT / EXPORT JSON, CLEAR ALL
+         9. SAMPLE FAMILY, EXPORT JSON, IMPORT JSON, CLEAR ALL
          ====================================================================== */
       function loadSampleFamily() {
-        els.eventTitle.value = 'Family Secret Santa';
+        els.eventTitle.value = "Griswold Family Secret Santa '98";
+        els.eventDate.value = "December 25 at Grandma's House";
         els.eventBudget.value = '$50';
-        els.eventDate.value = "December 25 · Grandma's House";
-        els.eventNotes.value = 'Please wrap your gift without a "From" tag. Homemade treats and thoughtful secondhand finds are always welcome.';
+        els.eventNotes.value = 'No peeking! Homemade cookies, VHS classics, and cozy winter gear are always welcome.';
 
         state.participants = [
-          { id: 'p_elena', name: 'Elena (Mom)', wishlist: 'Cold-pressed olive oil, linen garden apron, jazz records' },
-          { id: 'p_arthur', name: 'Arthur (Dad)', wishlist: 'Whole-bean dark roast coffee, wool socks, maritime history' },
-          { id: 'p_maya', name: 'Maya', wishlist: 'Ceremonial matcha, unscented beeswax tapers, canvas tote' },
-          { id: 'p_liam', name: 'Liam', wishlist: 'Small-batch hot sauce, enamel camp mug, strategy board games' },
-          { id: 'p_clara', name: 'Aunt Clara', wishlist: 'Loose-leaf chamomile tea, cold-press watercolor pad' },
-          { id: 'p_leo', name: 'Leo', wishlist: 'Single-origin dark chocolate, pocket field notebooks' }
+          { id: 'p_mom', name: 'Mom (Elena)', wishlist: 'Peppermint tea, cozy cardigan, gardening Almanac' },
+          { id: 'p_dad', name: 'Dad (Arthur)', wishlist: 'Dark roast coffee, wool cabin socks, history books' },
+          { id: 'p_maya', name: 'Maya', wishlist: 'Polaroid film, fuzzy slippers, puzzle books' },
+          { id: 'p_liam', name: 'Liam', wishlist: 'Spicy hot sauce set, camp mug, retro board games' },
+          { id: 'p_clara', name: 'Aunt Clara', wishlist: 'Lavender candles, watercolor sketchbook, chocolate truffles' },
+          { id: 'p_leo', name: 'Cousin Leo', wishlist: 'Comic book anthology, flannel shirt, hot cocoa bombs' }
         ];
         state.exclusions = [
-          { id: 'ex_1', fromId: 'p_elena', toId: 'p_arthur', mutual: true },
+          { id: 'ex_1', fromId: 'p_mom', toId: 'p_dad', mutual: true },
           { id: 'ex_2', fromId: 'p_maya', toId: 'p_liam', mutual: true }
         ];
         state.editingId = null;
@@ -2089,15 +3012,15 @@
         state.isLocked = false;
         els.drawErrorBox.classList.add('hidden');
         renderAll();
-        showToast('Loaded sample family with 6 participants.');
+        showToast('Loaded sample family (6 people + 2 couple exclusions)!');
       }
 
       els.btnLoadSample.addEventListener('click', () => {
         if (state.participants.length > 0) {
           openConfirm({
-            title: 'Load sample family?',
-            message: 'This replaces your current participant list and exclusions with sample entries.',
-            confirmLabel: 'Load sample',
+            title: 'Load Sample Family?',
+            message: 'This will replace your current participant list and exclusions with our sample holiday family.',
+            confirmLabel: 'Load Sample',
             onConfirm: loadSampleFamily
           });
         } else {
@@ -2105,45 +3028,45 @@
         }
       });
 
-      function exportJson() {
+      els.btnExportJson.addEventListener('click', () => {
         const data = {
           version: 1,
           exportedAt: new Date().toISOString(),
           event: {
             title: els.eventTitle.value.trim(),
-            budget: els.eventBudget.value.trim(),
             date: els.eventDate.value.trim(),
+            budget: els.eventBudget.value.trim(),
             notes: els.eventNotes.value.trim()
           },
           participants: state.participants,
           exclusions: state.exclusions
         };
-
+        if (els.chkExportCutouts.checked && (state.customCutouts.left || state.customCutouts.right)) {
+          data.customCutouts = {
+            left: state.customCutouts.left,
+            right: state.customCutouts.right
+          };
+        }
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
+        const a = document.createElement('a');
         const slug = (data.event.title || 'secret-santa')
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-|-$/g, '');
-        link.href = url;
-        link.download = `${slug || 'secret-santa'}-roster.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        a.href = url;
+        a.download = `${slug || 'secret-santa'}-roster.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Roster exported as JSON.');
-      }
+        showToast('Exported family roster as JSON!');
+      });
 
-      function triggerImport() {
+      els.btnImportJson.addEventListener('click', () => {
         els.importFileInput.value = '';
         els.importFileInput.click();
-      }
-
-      els.btnExportJson.addEventListener('click', exportJson);
-      els.btnExportJsonSide.addEventListener('click', exportJson);
-      els.btnImportJson.addEventListener('click', triggerImport);
-      els.btnImportJsonSide.addEventListener('click', triggerImport);
+      });
 
       els.importFileInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
@@ -2154,16 +3077,14 @@
           try {
             const parsed = JSON.parse(reader.result);
             if (!parsed || !Array.isArray(parsed.participants)) {
-              throw new Error('Invalid format');
+              throw new Error('Invalid file');
             }
-
             if (parsed.event) {
               els.eventTitle.value = parsed.event.title || '';
-              els.eventBudget.value = parsed.event.budget || '';
               els.eventDate.value = parsed.event.date || '';
+              els.eventBudget.value = parsed.event.budget || '';
               els.eventNotes.value = parsed.event.notes || '';
             }
-
             state.participants = parsed.participants
               .filter((p) => p && typeof p.name === 'string' && p.name.trim())
               .map((p) => ({
@@ -2188,10 +3109,26 @@
             state.assignments = null;
             state.isLocked = false;
             els.drawErrorBox.classList.add('hidden');
+
+            if (parsed.customCutouts && typeof parsed.customCutouts === 'object') {
+              ['left', 'right'].forEach((side) => {
+                const src = parsed.customCutouts[side];
+                if (typeof src === 'string' && src.startsWith('data:image/')) {
+                  state.customCutouts[side] = src;
+                  try {
+                    localStorage.setItem(CUTOUT_STORAGE_KEYS[side], src);
+                  } catch (err) {
+                    // Ignore quota limits
+                  }
+                  applyCutoutSrc(side, src, 'Imported Custom PNG', false);
+                }
+              });
+            }
+
             renderAll();
-            showToast(`Imported ${state.participants.length} participants.`);
+            showToast(`Imported ${state.participants.length} participants!`);
           } catch (err) {
-            showToast('Could not read that file. Choose a valid Secret Santa JSON export.');
+            showToast('Could not read JSON file. Please pick a valid Secret Santa export.');
           }
         };
         reader.readAsText(file);
@@ -2199,9 +3136,9 @@
 
       els.btnClearAll.addEventListener('click', () => {
         openConfirm({
-          title: 'Clear all participants and rules?',
-          message: 'This removes everyone from the current roster and clears any drawn links.',
-          confirmLabel: 'Clear everything',
+          title: 'Clear All Participants & Rules?',
+          message: 'This will wipe out your current participant list, exclusions, and drawn links.',
+          confirmLabel: 'Yes, Clear All',
           onConfirm: () => {
             state.participants = [];
             state.exclusions = [];
@@ -2210,7 +3147,7 @@
             state.isLocked = false;
             els.drawErrorBox.classList.add('hidden');
             renderAll();
-            showToast('Roster cleared.');
+            showToast('Cleared everything!');
           }
         });
       });
@@ -2221,28 +3158,27 @@
       function populateReveal(payload) {
         els.revealCardError.classList.add('hidden');
         els.revealCardValid.classList.remove('hidden');
-
         els.revealSealedState.classList.remove('hidden');
         els.revealOpenState.classList.add('hidden');
 
-        els.revEventTitle.textContent = payload.e || 'Secret Santa';
+        els.revEventTitle.textContent = payload.e || 'Family Secret Santa';
 
-        const metaParts = [];
-        if (payload.d) metaParts.push(payload.d);
-        if (payload.b) metaParts.push(`Budget: ${payload.b}`);
+        const parts = [];
+        if (payload.d) parts.push(payload.d);
+        if (payload.b) parts.push(`Budget: ${payload.b}`);
 
-        if (metaParts.length > 0) {
-          els.revDetailsLine.textContent = metaParts.join(' · ');
+        if (parts.length > 0) {
+          els.revDetailsLine.textContent = parts.join('  *  ');
           els.revDetailsLine.classList.remove('hidden');
         } else {
           els.revDetailsLine.classList.add('hidden');
         }
 
-        els.revForLine.textContent = `For ${payload.g}`;
+        els.revForLine.textContent = `Merry Christmas, ${payload.g}!`;
         els.revRecipientName.textContent = payload.r;
         els.revWishlistText.textContent = payload.w
           ? payload.w
-          : 'No wishlist notes were added. Feel free to choose a thoughtful surprise.';
+          : 'No wishlist hints were entered — surprise them with something festive!';
 
         if (payload.n) {
           els.revHostNotesText.textContent = payload.n;
@@ -2255,11 +3191,12 @@
       function showRevealFromToken(token, previewGiverName) {
         state.isPreviewMode = Boolean(previewGiverName);
         els.organizerView.classList.add('hidden');
+        els.organizerQuickActions.classList.add('hidden');
         els.revealView.classList.remove('hidden');
 
         if (state.isPreviewMode) {
           els.previewStrip.classList.remove('hidden');
-          els.previewStripText.textContent = `Previewing link for ${previewGiverName}`;
+          els.previewStripText.textContent = `TEST REVEAL PREVIEW FOR: ${previewGiverName}`;
           els.revealFooter.classList.add('hidden');
         } else {
           els.previewStrip.classList.add('hidden');
@@ -2279,9 +3216,9 @@
 
       function showOrganizer(clearHash) {
         state.isPreviewMode = false;
-        stopPaperFlecks();
         els.revealView.classList.add('hidden');
         els.organizerView.classList.remove('hidden');
+        els.organizerQuickActions.classList.remove('hidden');
 
         if (clearHash && window.location.hash) {
           try {
@@ -2295,7 +3232,7 @@
       els.btnOpenAssignment.addEventListener('click', () => {
         els.revealSealedState.classList.add('hidden');
         els.revealOpenState.classList.remove('hidden');
-        launchPaperFlecks();
+        triggerUnwrapBurst();
       });
 
       els.btnHideAssignment.addEventListener('click', () => {
@@ -2319,96 +3256,150 @@
       window.addEventListener('hashchange', handleRoute);
 
       /* ======================================================================
-         11. RESTRAINED DRIFTING GOLD & CRIMSON PAPER FLECKS ANIMATION
+         11. FALLING SNOW + UNWRAP CONFETTI/STARBURST CANVAS ENGINE
          ====================================================================== */
-      let flecksAnimId = null;
+      const canvas = els.snowCanvas;
+      const ctx = canvas.getContext('2d');
+      let snowflakes = [];
+      let burstParticles = [];
+      let rafId = null;
 
-      function stopPaperFlecks() {
-        if (flecksAnimId) {
-          cancelAnimationFrame(flecksAnimId);
-          flecksAnimId = null;
-        }
-        els.flecksCanvas.classList.add('hidden');
-      }
-
-      function launchPaperFlecks() {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          return;
-        }
-        stopPaperFlecks();
-
-        const canvas = els.flecksCanvas;
-        const ctx = canvas.getContext('2d');
-        canvas.classList.remove('hidden');
-
+      function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-
-        const palette = ['#B8934A', '#9B2926', '#CBB585', '#7D1F1C', '#D8C9AA'];
-        const count = Math.min(54, Math.max(28, Math.floor(window.innerWidth / 24)));
-        const flecks = [];
-
-        for (let i = 0; i < count; i++) {
-          flecks.push({
-            x: Math.random() * canvas.width,
-            y: -20 - Math.random() * canvas.height * 0.45,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: 0.9 + Math.random() * 1.15,
-            swayAmp: 0.4 + Math.random() * 0.8,
-            swayPhase: Math.random() * Math.PI * 2,
-            w: 4 + Math.random() * 4.5,
-            h: 2.5 + Math.random() * 3,
-            angle: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.045,
-            color: palette[i % palette.length],
-            alpha: 0.82
-          });
-        }
-
-        const start = performance.now();
-        const duration = 4600;
-
-        function frame(now) {
-          const elapsed = now - start;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          let visible = 0;
-          for (let i = 0; i < flecks.length; i++) {
-            const f = flecks[i];
-            f.y += f.vy;
-            f.x += f.vx + Math.sin(elapsed * 0.002 + f.swayPhase) * f.swayAmp;
-            f.angle += f.spin;
-
-            let opacity = f.alpha;
-            if (elapsed > 3100) {
-              opacity = Math.max(0, f.alpha * (1 - (elapsed - 3100) / (duration - 3100)));
-            }
-
-            if (opacity > 0 && f.y < canvas.height + 24) {
-              visible++;
-              ctx.save();
-              ctx.globalAlpha = opacity;
-              ctx.translate(f.x, f.y);
-              ctx.rotate(f.angle);
-              ctx.fillStyle = f.color;
-              ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
-              ctx.restore();
-            }
-          }
-
-          if (visible > 0 && elapsed < duration) {
-            flecksAnimId = requestAnimationFrame(frame);
-          } else {
-            stopPaperFlecks();
+        if (snowflakes.length === 0) {
+          const count = Math.min(110, Math.max(45, Math.floor(window.innerWidth / 14)));
+          for (let i = 0; i < count; i++) {
+            snowflakes.push(createSnowflake(true));
           }
         }
-
-        flecksAnimId = requestAnimationFrame(frame);
       }
 
+      function createSnowflake(randomY) {
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : -10,
+          r: 1.4 + Math.random() * 3.4,
+          vy: 0.65 + Math.random() * 1.45,
+          drift: 0.35 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.55 + Math.random() * 0.45
+        };
+      }
+
+      function triggerUnwrapBurst() {
+        const colors = ['#FFD700', '#FF2222', '#00FF55', '#00CCFF', '#FFFFFF', '#FF66CC'];
+        const cx = canvas.width / 2;
+        const cy = Math.min(canvas.height * 0.42, 340);
+        for (let i = 0; i < 85; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.2 + Math.random() * 6.8;
+          burstParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.6,
+            size: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            life: 1.0,
+            isStar: i % 3 === 0
+          });
+        }
+      }
+
+      function drawStar(x, y, radius, color, alpha, rot) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const px = Math.cos(a) * radius;
+          const py = Math.sin(a) * radius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateCanvas(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (state.snowEnabled) {
+          for (let i = 0; i < snowflakes.length; i++) {
+            const f = snowflakes[i];
+            f.y += f.vy;
+            f.x += Math.sin(now * 0.0012 + f.phase) * f.drift;
+
+            if (f.y > canvas.height + 10) {
+              snowflakes[i] = createSnowflake(false);
+              continue;
+            }
+            if (f.x < -10) f.x = canvas.width + 8;
+            if (f.x > canvas.width + 10) f.x = -8;
+
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          p.life -= 0.012;
+
+          if (p.life <= 0 || p.y > canvas.height + 20) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          if (p.isStar) {
+            drawStar(p.x, p.y, p.size * 1.15, p.color, p.life, p.rot);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+
+        rafId = requestAnimationFrame(animateCanvas);
+      }
+
+      els.btnToggleSnow.addEventListener('click', () => {
+        state.snowEnabled = !state.snowEnabled;
+        els.btnToggleSnow.textContent = state.snowEnabled ? '[Snow: ON]' : '[Snow: OFF]';
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
       /* ======================================================================
-         12. INITIALIZE
+         12. INITIALIZE ON LOAD
          ====================================================================== */
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        if (!rafId) rafId = requestAnimationFrame(animateCanvas);
+      });
+
+      initHeroCutouts();
       renderAll();
       handleRoute();
     })();
