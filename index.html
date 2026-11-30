@@ -1903,8 +1903,8 @@
          4. APPLICATION STATE & DOM REFERENCES
          ====================================================================== */
       const DEFAULT_CUTOUTS = {
-        left: 'https://googleusercontent.com/image_generation_content/5219309735947285888',
-        right: 'https://googleusercontent.com/image_generation_content/3604869220832106441'
+        left: '/secretsanta/host-left.png',
+        right: '/secretsanta/host-right.png'
       };
 
       const CUTOUT_STORAGE_KEYS = {
@@ -2108,6 +2108,17 @@
         const imgData = octx.getImageData(0, 0, w, h);
         const data = imgData.data;
 
+        // If all 4 corners are already transparent, preserve the PNG as-is
+        const cornerOffsets = [
+          0,
+          (w - 1) * 4,
+          ((h - 1) * w) * 4,
+          ((h - 1) * w + (w - 1)) * 4
+        ];
+        if (cornerOffsets.every((off) => data[off + 3] < 20)) {
+          return null;
+        }
+
         const TARGET_R = 0;
         const TARGET_G = 0;
         const TARGET_B = 51;
@@ -2230,7 +2241,7 @@
         probe.onload = () => {
           try {
             const transparentDataUrl = knockoutMidnightBackground(probe);
-            applyCutoutSrc(side, transparentDataUrl, `${label} (Transparent PNG)`, false);
+            applyCutoutSrc(side, transparentDataUrl || rawSource, `${label} (Transparent PNG)`, false);
           } catch (err) {
             applyCutoutSrc(side, rawSource, `${label} (#000033 Blend)`, true);
           }
@@ -2273,7 +2284,7 @@
           const img = new Image();
           img.onload = () => {
             try {
-              const processed = knockoutMidnightBackground(img);
+              const processed = knockoutMidnightBackground(img) || dataUrl;
               state.customCutouts[side] = processed;
               try {
                 localStorage.setItem(CUTOUT_STORAGE_KEYS[side], processed);
