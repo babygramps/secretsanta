@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~*~ WOOPS! Secret Santa Rescue '98 ~*~</title>
+  <style>
+    :root {
+      --bg-night: #000033;
+      --bg-panel: #00143D;
+      --bg-panel-alt: #002211;
+      --bg-silver: #C0C0C0;
+      --bg-silver-light: #DFDFDF;
+      --bg-silver-dark: #808080;
+      --festive-red: #CC0000;
+      --festive-green: #006600;
+      --festive-gold: #FFD700;
+      --text-cream: #FFF8DC;
+      --text-black: #000000;
+      --text-cyan: #66FFFF;
+      --font-comic: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive, sans-serif;
+      --font-serif: 'Times New Roman', Times, Georgia, serif;
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-ui: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(2px 2px at 18px 24px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 74px 48px, #FFE885 70%, transparent 100%),
+        radial-gradient(2px 2px at 112px 14px, #99CCFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 42px 92px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(2px 2px at 138px 86px, #FFD700 70%, transparent 100%),
+        radial-gradient(1px 1px at 88px 118px, #FFFFFF 70%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 16px 132px, #CCEEFF 70%, transparent 100%);
+      background-size: 160px 150px;
+      color: var(--text-cream);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 55px 35px, #FFD700 60%, transparent 100%),
+        radial-gradient(2px 2px at 145px 105px, #FFFFFF 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 95px 75px, #88FFFF 60%, transparent 100%);
+      background-size: 190px 170px;
+      animation: starTwinkle 2.8s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 0.95; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .geocities-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+      margin: 14px auto 32px;
+      padding: 0 10px;
+    }
+
+    .main-frame {
+      background-color: var(--bg-panel);
+      border: 6px ridge var(--bg-silver);
+      box-shadow: 0 0 0 3px var(--festive-red), 0 0 0 6px var(--festive-green), 0 10px 28px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .retro-topbar {
+      background: var(--bg-silver);
+      color: var(--text-black);
+      border-bottom: 3px ridge #FFFFFF;
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 12px;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marquee-strip {
+      background: #000000;
+      border-top: 2px inset var(--bg-silver);
+      border-bottom: 2px inset var(--bg-silver);
+      padding: 5px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-family: var(--font-comic);
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--festive-gold);
+      text-shadow: 1px 1px 0 var(--festive-red);
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .tinsel-bar {
+      height: 30px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #B8B8B8 0px,
+        #FFFFFF 3px,
+        #FFD700 6px,
+        #8A8A8A 9px,
+        #FFF8DC 12px
+      );
+      background-size: 36px 30px;
+      animation: tinselShimmer 1.4s linear infinite;
+      border-top: 2px outset #FFFFFF;
+      border-bottom: 2px inset #666666;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    @keyframes tinselShimmer {
+      0% { background-position: 0 0; }
+      100% { background-position: 36px 0; }
+    }
+
+    .bulb {
+      width: 12px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      border: 1px solid rgba(0, 0, 0, 0.55);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #222222;
+    }
+
+    .bulb-red { background: #FF1A1A; box-shadow: 0 0 8px #FF1A1A, 0 0 14px #FF6666; animation: blinkA 1.1s steps(2, start) infinite; }
+    .bulb-gold { background: #FFD700; box-shadow: 0 0 8px #FFD700, 0 0 14px #FFF088; animation: blinkB 1.1s steps(2, start) infinite; }
+    .bulb-blue { background: #00BFFF; box-shadow: 0 0 8px #00BFFF, 0 0 14px #88EEFF; animation: blinkA 1.35s steps(2, start) infinite; }
+    .bulb-green { background: #00FF33; box-shadow: 0 0 8px #00FF33, 0 0 14px #88FF99; animation: blinkB 1.35s steps(2, start) infinite; }
+
+    @keyframes blinkA {
+      0%, 49% { opacity: 1; filter: brightness(1.25); }
+      50%, 100% { opacity: 0.35; filter: brightness(0.6); box-shadow: none; }
+    }
+
+    @keyframes blinkB {
+      0%, 49% { opacity: 0.35; filter: brightness(0.6); box-shadow: none; }
+      50%, 100% { opacity: 1; filter: brightness(1.25); }
+    }
+
+    .candy-hr {
+      height: 10px;
+      border: 2px inset var(--bg-silver);
+      margin: 18px 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #CC0000 0px, #CC0000 10px,
+        #FFFFFF 10px, #FFFFFF 20px,
+        #007700 20px, #007700 26px,
+        #FFFFFF 26px, #FFFFFF 36px
+      );
+    }
+
+    .hero-header {
+      background-color: #000033;
+      background-image: radial-gradient(circle at 50% 45%, rgba(0, 68, 34, 0.55) 0%, rgba(0, 0, 51, 0.96) 66%, #000033 100%);
+      padding: 16px 12px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 4px ridge var(--festive-gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-flank {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-center {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+      align-self: center;
+      padding: 4px 4px 10px;
+      z-index: 3;
+    }
+
+    .hero-title {
+      font-family: var(--font-comic);
+      font-size: clamp(1.3rem, 3.8vw, 2.05rem);
+      color: var(--festive-gold);
+      text-shadow: 2px 2px 0 var(--festive-red), -1px -1px 0 #000000, 0 0 10px rgba(255, 215, 0, 0.55);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+    }
+
+    .blink-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: bold;
+      border: 2px outset #FFFFFF;
+      background: #FF0000;
+      color: #FFFF00;
+      animation: retroBlink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes retroBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.15; }
+    }
+
+    .cutout-frame {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 114px;
+      height: 144px;
+      flex-shrink: 0;
+    }
+
+    .hero-cutout {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+      user-select: none;
+    }
+
+    .hero-cutout-left { animation: cutoutRockLeft 2.1s ease-in-out infinite; }
+    .hero-cutout-right { animation: cutoutRockRight 2.1s ease-in-out infinite; animation-delay: -0.75s; }
+
+    body.rocking-paused .hero-cutout {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    @keyframes cutoutRockLeft {
+      0%, 100% { transform: rotate(-9deg) translateY(0px); }
+      25%, 75% { transform: rotate(0deg) translateY(-6px); }
+      50% { transform: rotate(9deg) translateY(0px); }
+    }
+
+    @keyframes cutoutRockRight {
+      0%, 100% { transform: rotate(9deg) translateY(0px); }
+      25%, 75% { transform: rotate(0deg) translateY(-6px); }
+      50% { transform: rotate(-9deg) translateY(0px); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header { flex-wrap: wrap; justify-content: center; }
+      .hero-center { order: 1; flex: 1 1 100%; }
+      .hero-flank-left { order: 2; }
+      .hero-flank-right { order: 3; }
+      .cutout-frame { width: 92px; height: 118px; }
+    }
+
+    .btn-90s {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--text-black);
+      background: var(--bg-silver);
+      border: 3px outset #FFFFFF;
+      box-shadow: 1px 1px 0 #000000;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-90s:hover:not(:disabled) { background: var(--bg-silver-light); }
+    .btn-90s:active:not(:disabled) { border-style: inset; transform: translate(1px, 1px); }
+    .btn-90s:disabled { color: #666666; background: #A8A8A8; cursor: not-allowed; }
+    .btn-red { background: var(--festive-red); color: #FFFFFF; border: 3px outset #FF7777; text-shadow: 1px 1px 0 #550000; }
+    .btn-red:hover:not(:disabled) { background: #DD1111; }
+    .btn-green { background: var(--festive-green); color: #FFFFFF; border: 3px outset #55CC55; text-shadow: 1px 1px 0 #003300; }
+    .btn-green:hover:not(:disabled) { background: #008000; }
+    .btn-gold { background: var(--festive-gold); color: #000000; border: 3px outset #FFF5B0; }
+    .btn-gold:hover:not(:disabled) { background: #FFE44D; }
+    .btn-sm { padding: 4px 8px; min-height: 30px; font-size: 11px; }
+    .btn-big { font-family: var(--font-comic); font-size: 16px; padding: 10px 22px; min-height: 44px; }
+
+    .content-area { padding: 16px; }
+
+    .retro-box {
+      background: #001B4D;
+      border: 4px ridge var(--bg-silver);
+      margin-bottom: 16px;
+    }
+
+    .retro-box-header {
+      background: linear-gradient(90deg, var(--festive-red) 0%, #880000 100%);
+      color: var(--festive-gold);
+      border-bottom: 3px ridge var(--bg-silver);
+      padding: 7px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .retro-box-header.header-green { background: linear-gradient(90deg, var(--festive-green) 0%, #003D00 100%); }
+    .retro-box-header.header-blue { background: linear-gradient(90deg, #000080 0%, #1084D0 100%); color: #FFFFFF; }
+
+    .retro-box-title {
+      font-family: var(--font-comic);
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      text-shadow: 1px 1px 0 #000000;
+    }
+
+    .retro-counter-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #000000;
+      color: #00FF00;
+      border: 2px inset var(--bg-silver);
+      padding: 2px 8px;
+    }
+
+    .retro-box-body { padding: 14px; }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--festive-gold);
+    }
+
+    .field-hint {
+      font-weight: normal;
+      color: #AACCFF;
+      font-size: 11px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      background: #FFFFFF;
+      color: #000000;
+      border: 3px inset var(--bg-silver);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      border-radius: 0;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--festive-gold);
+      background: #FFFFEE;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sub-panel {
+      padding: 12px;
+      background: var(--bg-panel-alt);
+      border: 3px inset var(--bg-silver);
+      margin-bottom: 14px;
+    }
+
+    .retro-alert-box {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #440000;
+      border: 3px ridge var(--festive-gold);
+      color: #FFFF99;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .retro-success-box {
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #003818;
+      border: 3px ridge var(--festive-gold);
+      color: #CCFFDD;
+      font-size: 13px;
+    }
+
+    .elf-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    .elf-chip {
+      padding: 8px 10px;
+      background: #000D2B;
+      border: 2px inset var(--bg-silver);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .elf-chip.checked-in {
+      background: #002B14;
+      border-color: #44CC66;
+    }
+
+    .elf-name {
+      font-family: var(--font-comic);
+      font-weight: bold;
+      color: var(--festive-gold);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .elf-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px outset #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .status-done { background: var(--festive-green); color: #FFFFFF; }
+    .status-wait { background: #444444; color: #FFFF99; }
+
+    .gift-unwrap-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 24px;
+      background: linear-gradient(180deg, #CC0000 0%, #880000 100%);
+      border: 5px outset var(--festive-gold);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+      color: #FFFFFF;
+      cursor: pointer;
+      animation: giftWobble 1.6s ease-in-out infinite;
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-2.5deg) scale(1.03); }
+      75% { transform: rotate(2.5deg) scale(1.03); }
+    }
+
+    .unwrapped-box {
+      max-width: 540px;
+      margin: 12px auto 0;
+      padding: 18px 16px;
+      background: #000D2B;
+      border: 5px ridge var(--festive-gold);
+      text-align: center;
+    }
+
+    .recipient-banner {
+      font-family: var(--font-comic);
+      font-size: clamp(1.9rem, 7vw, 2.9rem);
+      font-weight: bold;
+      color: var(--festive-gold);
+      text-shadow: 3px 3px 0 var(--festive-red), -1px -1px 0 #000000;
+      margin: 8px 0 12px;
+      word-break: break-word;
+    }
+
+    .retro-footer {
+      background: #000A24;
+      border-top: 4px ridge var(--bg-silver);
+      padding: 14px 12px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: #99BBDD;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 24, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .win95-dialog {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-silver);
+      color: var(--text-black);
+      border: 3px outset #FFFFFF;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.75);
+      font-size: 13px;
+    }
+
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #1084D0 100%);
+      color: #FFFFFF;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .win95-body { padding: 14px; color: #000000; }
+    .win95-actions { padding: 0 14px 14px; display: flex; justify-content: flex-end; gap: 8px; }
+
+    .toast-region {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: #FFFFCC;
+      color: #000000;
+      border: 3px outset var(--festive-gold);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.75);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .tinsel-bar, .bulb, .blink-badge, .hero-cutout, .gift-unwrap-btn, body::before {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="geocities-wrapper">
+    <div class="main-frame">
+      <div class="retro-topbar">
+        <div class="topbar-left">
+          <a href="/secretsanta" class="btn-90s btn-sm">&laquo; Main Secret Santa Page</a>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-90s btn-sm" id="btn-toggle-rocking">[Rocking: ON]</button>
+          <button type="button" class="btn-90s btn-sm" id="btn-toggle-snow">[Snow: ON]</button>
+        </div>
+      </div>
+
+      <div class="marquee-strip" aria-label="Rescue announcement">
+        <div class="marquee-track">
+          *** WOOPS! OPERATION: FIND THE MISSING SECRET SANTA! *** 100% SPOILER-FREE DEDUCTION! *** NOBODY SEES WHO ANYONE ELSE DREW! ***
+        </div>
+      </div>
+
+      <div class="tinsel-bar" aria-hidden="true">
+        <span class="bulb bulb-red"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-green"></span>
+        <span class="bulb bulb-red"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-green"></span>
+        <span class="bulb bulb-red"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-green"></span>
+      </div>
+
+      <header class="hero-header">
+        <div class="hero-flank hero-flank-left">
+          <div class="cutout-frame">
+            <img class="hero-cutout hero-cutout-left" src="/secretsanta/host-left.png" alt="Holiday host holding a bow saw" />
+          </div>
+        </div>
+        <div class="hero-center">
+          <h1 class="hero-title">~*~ Woops! Santa Rescue ~*~</h1>
+          <p class="hero-subtitle" id="hero-subtitle">Spoiler-Free Missing Match Detective</p>
+          <span class="blink-badge">ZERO SPOILERS!</span>
+        </div>
+        <div class="hero-flank hero-flank-right">
+          <div class="cutout-frame">
+            <img class="hero-cutout hero-cutout-right" src="/secretsanta/host-right.png" alt="Holiday host in beige cap and mustard scarf" />
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- LOADING -->
+        <div id="loading-box" class="retro-box">
+          <div class="retro-box-body" style="text-align:center;">
+            Dialing North Pole mainframe...
+          </div>
+        </div>
+
+        <!-- VIEW A: SETUP (shown when no active rescue session exists yet) -->
+        <section id="setup-view" class="retro-box hidden" aria-labelledby="setup-heading">
+          <div class="retro-box-header">
+            <h2 class="retro-box-title" id="setup-heading">Set Up Missing-Match Rescue</h2>
+            <span class="retro-counter-pill">STEP 1</span>
+          </div>
+          <div class="retro-box-body">
+            <p style="margin: 0 0 12px; color: #CCEEFF; font-size: 13px;">
+              Forgot to copy your own Secret Santa link? Enter everyone in the draw below and pick which person is <strong>you</strong>. Everyone else will visit this page and secretly select who they got — and once they all check in, <strong>only you</strong> can unwrap the 1 remaining person!
+            </p>
+
+            <div id="setup-error" class="retro-alert-box hidden" role="alert"></div>
+
+            <div class="sub-panel">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <strong style="color:var(--festive-gold); font-size:12px;">Have an exported Roster JSON file?</strong>
+                <button type="button" class="btn-90s btn-sm btn-gold" id="btn-import-roster">Import Roster JSON</button>
+                <input type="file" id="roster-file-input" accept="application/json,.json" class="hidden" />
+              </div>
+
+              <div class="field-group" style="margin-bottom: 12px;">
+                <label for="setup-title">Event Name</label>
+                <input type="text" id="setup-title" value="Family Secret Santa" maxlength="80" />
+              </div>
+
+              <div class="field-group" style="margin-bottom: 12px;">
+                <label for="setup-names">All Participants <span class="field-hint">(one name per line, including you — at least 3)</span></label>
+                <textarea id="setup-names" rows="6" placeholder="Rick&#10;Maya&#10;Liam&#10;Elena&#10;Arthur"></textarea>
+              </div>
+
+              <div class="field-group">
+                <label for="setup-host-select">Which participant is YOU (the person missing their match)?</label>
+                <select id="setup-host-select">
+                  <option value="">-- Enter participant names above first --</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn-90s btn-red btn-big" id="btn-start-rescue">
+              *** START SECRET RESCUE! ***
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW B: ACTIVE RESCUE -->
+        <div id="active-view" class="hidden">
+          <!-- HOST PRIVATE PANEL (only visible if browser holds valid host key) -->
+          <section id="host-panel" class="retro-box hidden" aria-labelledby="host-heading">
+            <div class="retro-box-header">
+              <h2 class="retro-box-title" id="host-heading">Your Private Rescue Dashboard</h2>
+              <span class="retro-counter-pill" id="host-pill">HOST ONLY</span>
+            </div>
+            <div class="retro-box-body">
+              <p style="margin: 0 0 10px; font-size: 13px; color: #FFF8DC;">
+                1. Share the <strong>Public Group Link</strong> below with everyone else so they can secretly enter who they drew.<br />
+                2. Keep your <strong>Private Host Link</strong> bookmarked if you want to check from another device — nobody else's match is ever revealed!
+              </p>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <button type="button" class="btn-90s btn-gold" id="btn-copy-public-link">Copy Public Link for Group Chat</button>
+                <button type="button" class="btn-90s btn-sm" id="btn-copy-host-link">Copy My Private Host Link</button>
+                <button type="button" class="btn-90s btn-sm btn-red" id="btn-reset-rescue">Reset / Start Over</button>
+              </div>
+
+              <div id="host-waiting-box" class="sub-panel" style="margin-bottom:0; text-align:center;">
+                <div id="host-status-msg" style="font-family:var(--font-comic); font-size:15px; color:var(--text-cyan);"></div>
+              </div>
+
+              <div id="host-ready-box" class="hidden" style="text-align:center; padding-top:8px;">
+                <div id="host-sealed-wrap">
+                  <p style="margin: 0 0 12px; color:#CCFFDD; font-weight:bold;">
+                    Everyone else has checked in with zero conflicts! Ready to see who is left for you?
+                  </p>
+                  <button type="button" class="gift-unwrap-btn" id="btn-unwrap-mine">
+                    <span style="font-family:var(--font-comic); font-size:16px; font-weight:bold; color:var(--festive-gold);">
+                      CLICK TO UNWRAP YOUR MISSING MATCH!
+                    </span>
+                  </button>
+                </div>
+
+                <div id="host-unwrapped-wrap" class="unwrapped-box hidden">
+                  <p style="margin:0; font-family:var(--font-serif); font-size:15px; color:#CCEEFF;">
+                    Mystery solved! You are buying a gift for:
+                  </p>
+                  <div class="recipient-banner" id="host-match-name"></div>
+                  <div id="host-match-wish-wrap" class="sub-panel hidden" style="text-align:left; margin: 10px 0 12px;">
+                    <strong style="color:var(--festive-gold); font-size:12px;">Wishlist / Hints:</strong>
+                    <div id="host-match-wish" style="margin-top:4px; color:#FFFFFF; white-space:pre-wrap;"></div>
+                  </div>
+                  <button type="button" class="btn-90s btn-sm" id="btn-rehide-mine">Hide Name Again</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PARTICIPANT CHECK-IN BOX -->
+          <section class="retro-box" aria-labelledby="checkin-heading">
+            <div class="retro-box-header header-green">
+              <h2 class="retro-box-title" id="checkin-heading">Secret Elf Check-In</h2>
+              <span class="retro-counter-pill" id="progress-pill">0 OF 0 CHECKED IN</span>
+            </div>
+            <div class="retro-box-body">
+              <p id="checkin-intro" style="margin: 0 0 12px; font-size: 13px; color: #FFF8DC;"></p>
+
+              <div id="collision-warning" class="retro-alert-box hidden" role="alert">
+                Heads up! Two people accidentally reported drawing the same person (or nobody claimed the host). Nobody's answers are shown, so if you think you misclicked, just submit again below to overwrite yours!
+              </div>
+
+              <div id="checkin-error" class="retro-alert-box hidden" role="alert"></div>
+              <div id="checkin-thanks" class="retro-success-box hidden"></div>
+
+              <!-- Optional 1-click paste secret link -->
+              <div class="sub-panel">
+                <div class="field-group">
+                  <label for="paste-secret-link">Easy Option: Paste your Secret Santa link <span class="field-hint">(auto-fills your name &amp; match below!)</span></label>
+                  <input type="text" id="paste-secret-link" placeholder="Paste https://bigdogflip.com/secretsanta#s=... here (optional)" autocomplete="off" />
+                </div>
+              </div>
+
+              <form id="checkin-form" autocomplete="off">
+                <div class="form-grid-2" style="margin-bottom: 14px;">
+                  <div class="field-group">
+                    <label for="select-giver">1. Who are YOU?</label>
+                    <select id="select-giver" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="select-recipient">2. Who did YOU get?</label>
+                    <select id="select-recipient" required></select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-90s btn-green btn-big" id="btn-submit-checkin">
+                  *** SUBMIT SECRETLY! ***
+                </button>
+                <p style="margin: 8px 0 0; font-size: 11.5px; color: #AACCFF;">
+                  Privacy promise: Nobody (not even the host!) can see who you picked. The computer only checks which single person is left unclaimed at the end!
+                </p>
+              </form>
+            </div>
+          </section>
+
+          <hr class="candy-hr" />
+
+          <!-- SPOILER-FREE CHECK-IN STATUS BOARD -->
+          <section class="retro-box" aria-labelledby="board-heading">
+            <div class="retro-box-header header-blue">
+              <h2 class="retro-box-title" id="board-heading">Who Has Checked In So Far?</h2>
+              <span class="retro-counter-pill">NO SPOILERS</span>
+            </div>
+            <div class="retro-box-body">
+              <div id="elf-board" class="elf-board"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div class="tinsel-bar" aria-hidden="true">
+        <span class="bulb bulb-green"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-red"></span>
+        <span class="bulb bulb-green"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-red"></span>
+        <span class="bulb bulb-green"></span><span class="bulb bulb-blue"></span><span class="bulb bulb-gold"></span><span class="bulb bulb-red"></span>
+      </div>
+
+      <footer class="retro-footer">
+        &copy; 1998 Family Secret Santa Rescue Dept. &bull; 100% Spoiler-Free Deduction Engine
+      </footer>
+    </div>
+  </div>
+
+  <!-- WIN95 CONFIRM MODAL -->
+  <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="win95-dialog">
+      <div class="win95-titlebar">
+        <span id="modal-title">Confirm</span>
+        <span>[X]</span>
+      </div>
+      <div class="win95-body" id="modal-body"></div>
+      <div class="win95-actions">
+        <button type="button" class="btn-90s" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn-90s btn-red" id="modal-confirm">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const HOST_KEY_STORAGE = 'ss98_woops_host_key';
+      const PEPPERS = [
+        'SS98-GeoCities-Tinsel-Snow-Magic!',
+        'SS2026-Editorial-Paper-Ink-Oxblood!'
+      ];
+      const textEncoder = new TextEncoder();
+      const textDecoder = new TextDecoder();
+
+      let importedWishlists = new Map(); // lowerName -> wishlist
+      let currentState = null;
+      let unwrappedOpen = false;
+      let snowEnabled = true;
+      let rockingEnabled = true;
+
+      const els = {
+        loadingBox: document.getElementById('loading-box'),
+        setupView: document.getElementById('setup-view'),
+        activeView: document.getElementById('active-view'),
+        heroSubtitle: document.getElementById('hero-subtitle'),
+
+        // Setup
+        setupError: document.getElementById('setup-error'),
+        btnImportRoster: document.getElementById('btn-import-roster'),
+        rosterFileInput: document.getElementById('roster-file-input'),
+        setupTitle: document.getElementById('setup-title'),
+        setupNames: document.getElementById('setup-names'),
+        setupHostSelect: document.getElementById('setup-host-select'),
+        btnStartRescue: document.getElementById('btn-start-rescue'),
+
+        // Host Panel
+        hostPanel: document.getElementById('host-panel'),
+        btnCopyPublicLink: document.getElementById('btn-copy-public-link'),
+        btnCopyHostLink: document.getElementById('btn-copy-host-link'),
+        btnResetRescue: document.getElementById('btn-reset-rescue'),
+        hostWaitingBox: document.getElementById('host-waiting-box'),
+        hostStatusMsg: document.getElementById('host-status-msg'),
+        hostReadyBox: document.getElementById('host-ready-box'),
+        hostSealedWrap: document.getElementById('host-sealed-wrap'),
+        btnUnwrapMine: document.getElementById('btn-unwrap-mine'),
+        hostUnwrappedWrap: document.getElementById('host-unwrapped-wrap'),
+        hostMatchName: document.getElementById('host-match-name'),
+        hostMatchWishWrap: document.getElementById('host-match-wish-wrap'),
+        hostMatchWish: document.getElementById('host-match-wish'),
+        btnRehideMine: document.getElementById('btn-rehide-mine'),
+
+        // Checkin
+        progressPill: document.getElementById('progress-pill'),
+        checkinIntro: document.getElementById('checkin-intro'),
+        collisionWarning: document.getElementById('collision-warning'),
+        checkinError: document.getElementById('checkin-error'),
+        checkinThanks: document.getElementById('checkin-thanks'),
+        pasteSecretLink: document.getElementById('paste-secret-link'),
+        checkinForm: document.getElementById('checkin-form'),
+        selectGiver: document.getElementById('select-giver'),
+        selectRecipient: document.getElementById('select-recipient'),
+        elfBoard: document.getElementById('elf-board'),
+
+        // Topbar & Modal
+        btnToggleRocking: document.getElementById('btn-toggle-rocking'),
+        btnToggleSnow: document.getElementById('btn-toggle-snow'),
+        modal: document.getElementById('custom-modal'),
+        modalTitle: document.getElementById('modal-title'),
+        modalBody: document.getElementById('modal-body'),
+        modalCancel: document.getElementById('modal-cancel'),
+        modalConfirm: document.getElementById('modal-confirm'),
+        toastRegion: document.getElementById('toast-region'),
+        snowCanvas: document.getElementById('snow-canvas')
+      };
+
+      function getHostKey() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#host=') && hash.length > 6) {
+          const k = decodeURIComponent(hash.slice(6));
+          try { localStorage.setItem(HOST_KEY_STORAGE, k); } catch {}
+          return k;
+        }
+        try {
+          return localStorage.getItem(HOST_KEY_STORAGE) || '';
+        } catch {
+          return '';
+        }
+      }
+
+      function setHostKey(k) {
+        try {
+          if (k) localStorage.setItem(HOST_KEY_STORAGE, k);
+          else localStorage.removeItem(HOST_KEY_STORAGE);
+        } catch {}
+      }
+
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.textContent = msg;
+        els.toastRegion.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      function copyText(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (ok) return true;
+        } catch {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
+        return false;
+      }
+
+      let pendingConfirm = null;
+      function openConfirm({ title, message, confirmLabel = 'OK', onConfirm }) {
+        els.modalTitle.textContent = title;
+        els.modalBody.textContent = message;
+        els.modalConfirm.textContent = confirmLabel;
+        pendingConfirm = onConfirm;
+        els.modal.classList.remove('hidden');
+      }
+      function closeConfirm() {
+        els.modal.classList.add('hidden');
+        pendingConfirm = null;
+      }
+      els.modalCancel.addEventListener('click', closeConfirm);
+      els.modalConfirm.addEventListener('click', () => {
+        const fn = pendingConfirm;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      function apiBase() {
+        const p = window.location.pathname.replace(/\/+$/, '');
+        return `${p}/api`;
+      }
+
+      async function apiCall(method, endpoint, body) {
+        const headers = { 'Accept': 'application/json' };
+        const hk = getHostKey();
+        if (hk) headers['x-host-key'] = hk;
+        const opts = { method, headers };
+        if (body !== undefined) {
+          headers['Content-Type'] = 'application/json';
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(`${apiBase()}/${endpoint}`, opts);
+        const data = await res.json();
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      /* Decode #s= token locally if participant pastes their link */
+      function tryDecodeSecretLink(input) {
+        const idx = input.indexOf('#s=');
+        const token = (idx >= 0 ? input.slice(idx + 3) : input).trim();
+        if (token.length < 6) return null;
+
+        let base64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4 !== 0) base64 += '=';
+        let bytes;
+        try {
+          const bin = atob(base64);
+          bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        } catch {
+          return null;
+        }
+        if (bytes.length < 5) return null;
+        const salt = bytes.slice(0, 3);
+
+        for (const pepper of PEPPERS) {
+          try {
+            const keyBytes = textEncoder.encode(pepper);
+            const plain = new Uint8Array(bytes.length - 3);
+            for (let i = 0; i < plain.length; i++) {
+              const mask = (keyBytes[i % keyBytes.length] ^ salt[i % 3] ^ ((i * 31) & 0xFF)) & 0xFF;
+              plain[i] = bytes[3 + i] ^ mask;
+            }
+            const parsed = JSON.parse(textDecoder.decode(plain));
+            if (parsed && typeof parsed.g === 'string' && typeof parsed.r === 'string') {
+              return parsed;
+            }
+          } catch {}
+        }
+        return null;
+      }
+
+      /* Setup screen helpers */
+      function parseSetupNames() {
+        return els.setupNames.value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function syncSetupHostDropdown() {
+        const prev = els.setupHostSelect.value;
+        const names = parseSetupNames();
+        els.setupHostSelect.innerHTML = '';
+        if (names.length === 0) {
+          els.setupHostSelect.add(new Option('-- Enter participant names above first --', ''));
+          return;
+        }
+        names.forEach((n, idx) => {
+          els.setupHostSelect.add(new Option(n, String(idx)));
+        });
+        if (prev !== '' && Number(prev) < names.length) {
+          els.setupHostSelect.value = prev;
+        }
+      }
+
+      els.setupNames.addEventListener('input', syncSetupHostDropdown);
+
+      els.btnImportRoster.addEventListener('click', () => {
+        els.rosterFileInput.value = '';
+        els.rosterFileInput.click();
+      });
+
+      els.rosterFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.participants)) throw new Error('bad');
+            if (parsed.event && parsed.event.title) {
+              els.setupTitle.value = parsed.event.title;
+            }
+            importedWishlists = new Map();
+            const lines = [];
+            parsed.participants.forEach((p) => {
+              if (p && typeof p.name === 'string' && p.name.trim()) {
+                const n = p.name.trim();
+                lines.push(n);
+                if (typeof p.wishlist === 'string' && p.wishlist.trim()) {
+                  importedWishlists.set(n.toLowerCase(), p.wishlist.trim());
+                }
+              }
+            });
+            els.setupNames.value = lines.join('\n');
+            syncSetupHostDropdown();
+            showToast(`Loaded ${lines.length} participants from JSON!`);
+          } catch {
+            showToast('Could not read roster JSON file.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      els.btnStartRescue.addEventListener('click', async () => {
+        els.setupError.classList.add('hidden');
+        const names = parseSetupNames();
+        const hostIndex = Number(els.setupHostSelect.value);
+        const participants = names.map((name) => ({
+          name,
+          wishlist: importedWishlists.get(name.toLowerCase()) || ''
+        }));
+
+        const res = await apiCall('POST', 'setup', {
+          eventTitle: els.setupTitle.value.trim(),
+          participants,
+          hostIndex
+        });
+
+        if (!res.ok) {
+          els.setupError.textContent = res.data.error || 'Could not start rescue.';
+          els.setupError.classList.remove('hidden');
+          return;
+        }
+
+        setHostKey(res.data.hostKey);
+        unwrappedOpen = false;
+        renderState(res.data.state);
+        showToast('Secret Rescue started! Copy the public link to share.');
+      });
+
+      /* Active Rescue rendering */
+      function renderState(st) {
+        currentState = st;
+        els.loadingBox.classList.add('hidden');
+
+        if (!st || !st.active) {
+          els.activeView.classList.add('hidden');
+          els.setupView.classList.remove('hidden');
+          els.heroSubtitle.textContent = 'Spoiler-Free Missing Match Detective';
+          return;
+        }
+
+        els.setupView.classList.add('hidden');
+        els.activeView.classList.remove('hidden');
+
+        const hostPerson = st.participants.find((p) => p.id === st.hostId);
+        const hostName = hostPerson ? hostPerson.name : 'the host';
+        els.heroSubtitle.textContent = `${st.eventTitle} — Finding ${hostName}'s Match!`;
+
+        els.progressPill.textContent = `${st.checkedInIds.length} OF ${st.neededCount} CHECKED IN`;
+        els.checkinIntro.innerHTML = '';
+        const introB = document.createElement('strong');
+        introB.style.color = '#FFD700';
+        introB.textContent = hostName;
+        els.checkinIntro.append(
+          introB,
+          ` lost their own Secret Santa slip! Everyone else: pick your name and who you drew below so we can deduce the 1 remaining person for ${hostName} without spoiling anyone's match!`
+        );
+
+        const showWarn = Boolean(st.hasCollision || st.invalidSelfLeftover);
+        els.collisionWarning.classList.toggle('hidden', !showWarn);
+
+        // Populate dropdowns (preserve current selection if user is mid-form)
+        const prevGiver = els.selectGiver.value;
+        const prevRecip = els.selectRecipient.value;
+        els.selectGiver.innerHTML = '';
+        els.selectRecipient.innerHTML = '';
+
+        els.selectGiver.add(new Option('-- Select your name --', ''));
+        st.participants
+          .filter((p) => p.id !== st.hostId)
+          .forEach((p) => {
+            const done = st.checkedInIds.includes(p.id);
+            els.selectGiver.add(new Option(done ? `${p.name} (already checked in — select to update)` : p.name, p.id));
+          });
+
+        els.selectRecipient.add(new Option('-- Select who you drew --', ''));
+        st.participants.forEach((p) => {
+          els.selectRecipient.add(new Option(p.name, p.id));
+        });
+
+        if (prevGiver && Array.from(els.selectGiver.options).some((o) => o.value === prevGiver)) {
+          els.selectGiver.value = prevGiver;
+        }
+        if (prevRecip && Array.from(els.selectRecipient.options).some((o) => o.value === prevRecip)) {
+          els.selectRecipient.value = prevRecip;
+        }
+
+        // Render Elf Check-In Board
+        els.elfBoard.innerHTML = '';
+        st.participants
+          .filter((p) => p.id !== st.hostId)
+          .forEach((p) => {
+            const done = st.checkedInIds.includes(p.id);
+            const chip = document.createElement('div');
+            chip.className = `elf-chip ${done ? 'checked-in' : ''}`;
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'elf-name';
+            nameSpan.textContent = p.name;
+
+            const badge = document.createElement('span');
+            badge.className = `elf-status ${done ? 'status-done' : 'status-wait'}`;
+            badge.textContent = done ? 'DONE' : 'WAITING';
+
+            chip.append(nameSpan, badge);
+            els.elfBoard.appendChild(chip);
+          });
+
+        // Host Dashboard
+        if (st.isHost) {
+          els.hostPanel.classList.remove('hidden');
+          const remainingCount = st.neededCount - st.checkedInIds.length;
+
+          if (st.myMatch) {
+            els.hostWaitingBox.classList.add('hidden');
+            els.hostReadyBox.classList.remove('hidden');
+            els.hostMatchName.textContent = st.myMatch.name;
+            if (st.myMatch.wishlist) {
+              els.hostMatchWish.textContent = st.myMatch.wishlist;
+              els.hostMatchWishWrap.classList.remove('hidden');
+            } else {
+              els.hostMatchWishWrap.classList.add('hidden');
+            }
+            els.hostSealedWrap.classList.toggle('hidden', unwrappedOpen);
+            els.hostUnwrappedWrap.classList.toggle('hidden', !unwrappedOpen);
+          } else {
+            els.hostReadyBox.classList.add('hidden');
+            els.hostWaitingBox.classList.remove('hidden');
+            if (remainingCount > 0) {
+              els.hostStatusMsg.textContent = `Waiting on ${remainingCount} more ${remainingCount === 1 ? 'person' : 'people'} to check in... (auto-refreshes every 5s)`;
+            } else if (st.hasCollision) {
+              els.hostStatusMsg.textContent = 'Everyone checked in, but at least two people picked the same recipient! Ask the group to double-check and re-submit.';
+            } else if (st.invalidSelfLeftover) {
+              els.hostStatusMsg.textContent = 'Everyone checked in, but nobody claimed they drew YOU! Someone misclicked — ask the group to double-check.';
+            }
+          }
+        } else {
+          els.hostPanel.classList.add('hidden');
+        }
+      }
+
+      /* Auto-fill dropdowns when pasting a #s= link */
+      els.pasteSecretLink.addEventListener('input', () => {
+        const val = els.pasteSecretLink.value.trim();
+        if (!val || !currentState || !currentState.active) return;
+        const decoded = tryDecodeSecretLink(val);
+        if (!decoded) return;
+
+        const giver = currentState.participants.find((p) => p.name.toLowerCase() === decoded.g.trim().toLowerCase());
+        const recip = currentState.participants.find((p) => p.name.toLowerCase() === decoded.r.trim().toLowerCase());
+
+        if (giver && giver.id !== currentState.hostId) {
+          els.selectGiver.value = giver.id;
+        }
+        if (recip) {
+          els.selectRecipient.value = recip.id;
+        }
+        els.pasteSecretLink.value = '';
+        if (giver && recip) {
+          showToast(`Auto-filled from ${giver.name}'s link! Click Submit Secretly.`);
+        } else {
+          showToast('Decoded link, please verify your name in the dropdowns!');
+        }
+      });
+
+      els.checkinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        els.checkinError.classList.add('hidden');
+        els.checkinThanks.classList.add('hidden');
+
+        const giverId = els.selectGiver.value;
+        const recipientId = els.selectRecipient.value;
+        if (!giverId || !recipientId) {
+          els.checkinError.textContent = 'Please select both your name and who you drew!';
+          els.checkinError.classList.remove('hidden');
+          return;
+        }
+
+        const res = await apiCall('POST', 'checkin', { giverId, recipientId });
+        if (!res.ok) {
+          els.checkinError.textContent = res.data.error || 'Could not submit.';
+          els.checkinError.classList.remove('hidden');
+          return;
+        }
+
+        const giverObj = currentState.participants.find((p) => p.id === giverId);
+        els.selectGiver.value = '';
+        els.selectRecipient.value = '';
+        renderState(res.data.state);
+
+        els.checkinThanks.textContent = `Thanks${giverObj ? ', ' + giverObj.name : ''}! Your check-in is locked in privately — zero spoilers shown!`;
+        els.checkinThanks.classList.remove('hidden');
+        showToast('Secret check-in saved!');
+      });
+
+      /* Host controls */
+      els.btnCopyPublicLink.addEventListener('click', () => {
+        const publicUrl = `${window.location.origin}${window.location.pathname}`;
+        copyText(publicUrl);
+        showToast('Copied public group link!');
+      });
+
+      els.btnCopyHostLink.addEventListener('click', () => {
+        const hk = getHostKey();
+        const hostUrl = `${window.location.origin}${window.location.pathname}#host=${encodeURIComponent(hk)}`;
+        copyText(hostUrl);
+        showToast('Copied your private host link!');
+      });
+
+      els.btnResetRescue.addEventListener('click', () => {
+        openConfirm({
+          title: 'Reset Secret Rescue?',
+          message: 'This clears all check-ins and resets this page back to setup mode.',
+          confirmLabel: 'Yes, Reset',
+          onConfirm: async () => {
+            const res = await apiCall('POST', 'reset', {});
+            if (res.ok) {
+              setHostKey('');
+              if (window.location.hash) {
+                try { history.replaceState(null, '', window.location.pathname); } catch {}
+              }
+              unwrappedOpen = false;
+              renderState(res.data.state);
+              showToast('Rescue session reset.');
+            } else {
+              showToast(res.data.error || 'Could not reset.');
+            }
+          }
+        });
+      });
+
+      els.btnUnwrapMine.addEventListener('click', () => {
+        unwrappedOpen = true;
+        els.hostSealedWrap.classList.add('hidden');
+        els.hostUnwrappedWrap.classList.remove('hidden');
+        triggerUnwrapBurst();
+      });
+
+      els.btnRehideMine.addEventListener('click', () => {
+        unwrappedOpen = false;
+        els.hostUnwrappedWrap.classList.add('hidden');
+        els.hostSealedWrap.classList.remove('hidden');
+      });
+
+      async function refreshState() {
+        try {
+          const res = await apiCall('GET', 'state');
+          if (res.ok) renderState(res.data);
+        } catch {}
+      }
+
+      /* Snow + Confetti Canvas */
+      const canvas = els.snowCanvas;
+      const ctx = canvas.getContext('2d');
+      let snowflakes = [];
+      let burstParticles = [];
+
+      function createSnowflake(randomY) {
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : -10,
+          r: 1.4 + Math.random() * 3.2,
+          vy: 0.65 + Math.random() * 1.4,
+          drift: 0.35 + Math.random() * 0.85,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.55 + Math.random() * 0.45
+        };
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        if (snowflakes.length === 0) {
+          const count = Math.min(100, Math.max(40, Math.floor(window.innerWidth / 15)));
+          for (let i = 0; i < count; i++) snowflakes.push(createSnowflake(true));
+        }
+      }
+
+      function triggerUnwrapBurst() {
+        const colors = ['#FFD700', '#FF2222', '#00FF55', '#00CCFF', '#FFFFFF', '#FF66CC'];
+        const cx = canvas.width / 2;
+        const cy = Math.min(canvas.height * 0.4, 320);
+        for (let i = 0; i < 80; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.2 + Math.random() * 6.5;
+          burstParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.4,
+            size: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            life: 1.0
+          });
+        }
+      }
+
+      function animateCanvas(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (snowEnabled) {
+          for (let i = 0; i < snowflakes.length; i++) {
+            const f = snowflakes[i];
+            f.y += f.vy;
+            f.x += Math.sin(now * 0.0012 + f.phase) * f.drift;
+            if (f.y > canvas.height + 10) {
+              snowflakes[i] = createSnowflake(false);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.rot += p.vRot;
+          p.life -= 0.013;
+          if (p.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      els.btnToggleRocking.addEventListener('click', () => {
+        rockingEnabled = !rockingEnabled;
+        document.body.classList.toggle('rocking-paused', !rockingEnabled);
+        els.btnToggleRocking.textContent = rockingEnabled ? '[Rocking: ON]' : '[Rocking: OFF]';
+      });
+
+      els.btnToggleSnow.addEventListener('click', () => {
+        snowEnabled = !snowEnabled;
+        els.btnToggleSnow.textContent = snowEnabled ? '[Snow: ON]' : '[Snow: OFF]';
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(animateCanvas);
+
+      refreshState();
+      setInterval(() => {
+        if (currentState && currentState.active && !currentState.myMatch) {
+          refreshState();
+        }
+      }, 5000);
+    })();
+  </script>
+</body>
+</html>
